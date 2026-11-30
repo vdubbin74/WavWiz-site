@@ -376,6 +376,11 @@ p { margin: 0 0 1em; }
 .get-req b { color: var(--text); font-weight: 600; }
 .get-note { margin: 20px auto 0; text-align: center; color: var(--muted); font-size: .9rem; }
 .get-note code { overflow-wrap: anywhere; word-break: break-all; }
+.get-files { margin: 20px auto 0; text-align: left; max-width: 42rem; color: var(--muted); font-size: .9rem; }
+.get-files p { margin: 0 0 16px; }
+.get-files p:last-child { margin-bottom: 0; }
+.get-files code { overflow-wrap: anywhere; word-break: normal; }
+.get-files code.sha { word-break: break-all; }
 
 .trademark { font-size: .82rem !important; opacity: .85; }
 
