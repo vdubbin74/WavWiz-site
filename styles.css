@@ -593,6 +593,35 @@ p { margin: 0 0 1em; }
 .prior-releases { margin-top: 2rem; }
 .prior-releases > summary { font-size: 1.02rem; }
 
+
+/* ---- Sources and speakers (simplified 0.8.0 preview) ---- */
+.compat-strip { margin: 8px auto 56px; max-width: 980px; }
+.compat-title { margin: 0 0 8px; text-align: center; font-size: 1.2rem; }
+.compat-lead { margin: 0 auto 36px; text-align: center; color: var(--muted); font-size: .95rem; line-height: 1.45; max-width: 40em; }
+.compat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 64px; }
+.compat-col h4, .compat-also h4 {
+  margin: 0 0 6px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal); font-family: var(--font-head); font-weight: 700;
+}
+.compat-list { list-style: none; margin: 0; padding: 0; }
+.compat-list li {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: baseline;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.compat-list li:last-child { border-bottom: none; }
+.compat-name { font-family: var(--font-head); font-weight: 600; font-size: 1.02rem; min-width: 0; }
+.compat-note { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.compat-list .status { grid-column: 2; grid-row: 1; }
+.compat-also { margin-top: 36px; max-width: 640px; }
+.compat-more { margin-top: 28px; }
+.feature-more { margin-top: 12px; }
+.feature-more .feature-bullets { margin-top: 0; }
+@media (max-width: 760px) {
+  .compat-cols { grid-template-columns: 1fr; gap: 28px; }
+  .compat-lead { margin-bottom: 28px; }
+  .compat-strip { margin-bottom: 40px; }
+}
+
 @media (max-width: 1020px) {
   .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
