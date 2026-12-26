@@ -1,1191 +1,320 @@
-<!DOCTYPE html>
-<html lang="en-US" data-version="0.8.3" data-release-date="2026-12-08">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>WavWiz: Multi-zone mesh audio wizardry, for gear old and new</title>
-  <meta name="description" content="One mesh for every speaker you own. Free, open-source multi-room music for Windows PCs, phones, and streamers and receivers with AirPlay or Cast, with no cloud and no lock-in.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://wavwiz.com/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="WavWiz">
-  <meta property="og:title" content="WavWiz: Multi-zone mesh audio wizardry, for gear old and new">
-  <meta property="og:description" content="One mesh for every speaker you own. Free, open-source multi-room music for Windows PCs, phones, and streamers and receivers with AirPlay or Cast.">
-  <meta property="og:url" content="https://wavwiz.com/">
-  <meta property="og:image" content="https://wavwiz.com/assets/img/og-image-080.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The WavWiz window in Midnight Neon: the Library with hundreds of artists, a 10-band Studio faders EQ with a smile curve, a long Everywhere queue, and Devices with Everywhere, Bedroom, and more zones.">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image:secure_url" content="https://wavwiz.com/assets/img/og-image-080.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WavWiz: Multi-zone mesh audio wizardry, for gear old and new">
-  <meta name="twitter:description" content="One mesh for every speaker you own. Free, open-source multi-room music for Windows PCs, phones, and streamers and receivers with AirPlay or Cast.">
-  <meta name="twitter:image" content="https://wavwiz.com/assets/img/og-image-080.jpg">
-  <meta name="twitter:image:alt" content="The WavWiz window in Midnight Neon: the Library with hundreds of artists, a 10-band Studio faders EQ with a smile curve, a long Everywhere queue, and Devices with Everywhere, Bedroom, and more zones.">
-
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=083">
-  <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://wavwiz.com/#organization",
-        "name": "WavWiz",
-        "url": "https://wavwiz.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://wavwiz.com/assets/img/apple-touch-icon.png",
-          "width": 180,
-          "height": 180
-        },
-        "sameAs": [
-          "https://github.com/vdubbin74/WavWiz"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://wavwiz.com/#website",
-        "name": "WavWiz",
-        "url": "https://wavwiz.com/",
-        "inLanguage": "en-US",
-        "description": "Multi-zone mesh audio wizardry, for gear old and new. One mesh for every speaker you own: free, open-source multi-room music for Windows.",
-        "publisher": {
-          "@id": "https://wavwiz.com/#organization"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://wavwiz.com/#software",
-        "name": "WavWiz",
-        "url": "https://wavwiz.com/",
-        "description": "Multi-zone mesh audio wizardry, for gear old and new. WavWiz is a free, MIT-licensed multi-room music system. One mesh for every speaker you own. Run a Windows server (or an optional Linux or Docker server) and play through Windows or Linux WavWiz Players, or any modern browser on phones, tablets, Macs, Chromebooks and PCs. The official Linux Player and the Linux arm64 server are tested on a Raspberry Pi 4 (4 GB); Raspberry Pi 3 and Pi 5 are not verified. Streamers and receivers with AirPlay, Cast or DLNA can join a zone: AirPlay 1 output works; AirPlay 2 output is in testing and off by default; Google Cast output is still in testing; DLNA / UPnP renderer output is available in 0.8.0 (results can vary by device). HomePod and Apple TV are not supported. Local/NAS library, internet radio, Subsonic/Navidrome, AirPlay in (Windows and Linux server packages; tested on a Raspberry Pi 4), and live sources from a WavWiz Player. No cloud account, no telemetry.",
-        "applicationCategory": "MultimediaApplication",
-        "applicationSubCategory": "Multi-zone audio",
-        "operatingSystem": "Windows 10, Windows 11",
-        "processorRequirements": "64-bit (x64)",
-        "softwareRequirements": "Microsoft Edge WebView2 Runtime for the player window (included with Windows 11 and current Windows 10)",
-        "image": "https://wavwiz.com/assets/img/og-image-080.jpg",
-        "screenshot": "https://wavwiz.com/assets/img/wavwiz-080-app-window.webp",
-        "softwareVersion": "0.8.3",
-        "datePublished": "2026-11-27",
-        "dateModified": "2026-11-27",
-        "downloadUrl": "https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/WavWiz-Setup-0.8.3.exe",
-        "installUrl": "https://github.com/vdubbin74/WavWiz/releases/latest",
-        "releaseNotes": "https://github.com/vdubbin74/WavWiz/releases/tag/v0.8.3",
-        "license": "https://opensource.org/license/mit",
-        "isAccessibleForFree": true,
-        "inLanguage": "en-US",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "featureList": [
-          "Multi-zone playback: different music per zone, or linked sync",
-          "Per-speaker delay, volume and 10-band EQ",
-          "Windows Players plus browser speakers on phones, tablets, Mac and Linux",
-          "Local/NAS library, internet radio, Subsonic/Navidrome",
-          "CD ripper on the Windows server only: FLAC, WAV, AAC or MP3, with MusicBrainz and CD-Text lookup; not on Linux, Docker, phones or other browsers",
-          "AirPlay receiver on Windows and on Linux server packages (tested on a Raspberry Pi 4); AirPlay 1 speaker output; AirPlay 2 in testing and off by default",
-          "Google Cast speaker output (in testing)",
-          "Live sources from a WavWiz Player (Windows, Linux or a Raspberry Pi 4): stream that computer's own sound or microphone to any zone",
-          "Scenes, schedules and alarms",
-          "Jukebox mode: a locked party screen; guests scan a QR code and add songs from a phone with no app or sign-in, on the Jukebox zone's speakers",
-          "Optional Home Assistant control via REST (custom component not on HACS)",
-          "Optional unofficial Spotify Connect (off by default; Premium required; Windows and Linux servers, tested on a Raspberry Pi 4)",
-          "Official Linux and Raspberry Pi Player (x64 and arm64; tested on a Raspberry Pi 4 (4 GB))",
-          "DLNA / UPnP renderer output (results can vary by device)",
-          "Optional Linux server packages (x64 and arm64, tarball or .deb) and Linux Player (x64 and arm64), tested on a Raspberry Pi 4 (4 GB); Pi 3 and Pi 5 are not verified. Optional Docker server (tags 0.8.3 and latest, index digest sha256:03418f8ca4ef194199b22dd24d975ea446594708235473a7c71be0474a2d92a7; linux/amd64 and linux/arm64); plays through the host sound card or headless; the 0.8.3 image includes the AirPlay 1 receiver and Spotify Connect",
-          "MIT licensed; no cloud account; no telemetry"
-        ],
-        "sameAs": [
-          "https://github.com/vdubbin74/WavWiz",
-          "https://alternativeto.net/software/wavwiz/",
-          "https://hub.docker.com/r/vdubbin74/wavwiz-server"
-        ],
-        "publisher": {
-          "@id": "https://wavwiz.com/#organization"
-        },
-        "author": {
-          "@type": "Person",
-          "name": "vdubbin74",
-          "url": "https://github.com/vdubbin74"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://wavwiz.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is WavWiz really free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. WavWiz is free and open source under the MIT license. There's nothing to buy, no subscription and no account to create."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can my phone be a speaker? Can it play to a Bluetooth speaker?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Open the WavWiz page in your phone's browser on your home Wi-Fi and tap Play music here. There's no app to install. The phone plays through whatever it's using for sound, so if it's paired with a Bluetooth speaker, headphones or a home AV receiver with Bluetooth, the music comes out there. Tablets work the same way. Bluetooth adds its own lag, so give that phone a little delay (or calibrate it) to line it up with the other devices. On iPhone, tap the page once to start the sound, and keep the WavWiz page open while it plays."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I put WavWiz on my home screen like an app?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. First open the WavWiz page from your server on your phone or tablet. iPhone or iPad (Safari): tap Share, then Add to Home Screen, then Add. Android (Chrome): tap the three-dot menu, then Add to Home screen or Install app. You get a WavWiz shortcut that opens straight to your house, so you don't have to remember the address."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use old PCs or laptops as speakers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Any Windows 10 or 11 PC can run WavWiz Player and play through its own speakers, headphones, HDMI, optical, USB or Bluetooth output. Anything else with a modern browser, like a Mac, a Chromebook or an older laptop, can join by opening the WavWiz page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it keep devices in sync?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every device plays the same stream against a shared clock, and WavWiz keeps correcting each device's drift so devices stay together. Bluetooth speakers and TVs add their own lag, so each device gets its own delay (0 to 1000 ms). Set it by ear while the music plays, or let Calibrate speakers measure it with a PC mic or your phone (AirPlay and Cast speakers can't be calibrated yet; set those by ear). No sync measurements have been published yet."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need special hardware?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. You need one always-on Windows PC (or an optional Linux or Docker server) and the speakers you already have. See Works with what you own for what is in testing, what is planned, and what already ships in this beta."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it work with Bluetooth, HDMI and receivers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The Windows Player can play to HDMI, optical, USB, Bluetooth and any other Windows output. For streamers, AirPlay, Cast and what is planned, see Works with what you own."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can guests add songs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Anyone on your network can add songs from their own phone. For parties, an admin starts Jukebox mode from Playback, Start Jukebox. It puts a QR code on a locked big screen. Guests scan it and add songs with no app and no sign-in, within your rules: allowed music, songs per guest, vote to skip and more. Songs play on the speakers you pick for the Jukebox zone, not automatically on every zone. The Jukebox screen runs in a web browser on a PC, laptop or tablet. A PC or laptop connected to the TV is the reliable path."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can WavWiz rip CDs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, on the Windows server PC. Open Library, CD ripper. It is not offered on a phone, another browser, Linux or Docker. When you insert a disc, MusicBrainz and CD-Text fill in artist, album, year, track titles and cover art (covers come from the Cover Art Archive); you can edit them before you start. Rip to FLAC (the default), WAV, AAC or MP3. Files go into an Artist/Album folder under your first library folder, or under ripped in the server data folder if you have not added a library folder yet. Use Rescan folders if they do not show up in the library right away."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I cap the volume in a kid's room?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. As an admin, set a max-volume lock on any device. Nothing can raise that device past the cap, and turning it down always works."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What do I need to run it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The server needs a 64-bit Windows 10 (October 2018 Update or newer) or Windows 11 PC that stays on, and everything else comes in the installer. You can also run the optional Linux server packages (x64 and arm64) or Docker (vdubbin74/wavwiz-server:0.8.3 or :latest; linux/amd64 and linux/arm64). The Linux arm64 server and official Linux Player are tested on a Raspberry Pi 4 (4 GB); Pi 3 and Pi 5 are not verified. Speakers need WavWiz Player on Windows or Linux, or any modern browser on the same home network."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What doesn't work yet?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "WavWiz is a public beta. AirPlay 2 output is in testing and off by default. Google Cast output is still in testing. Calibrate speakers can't measure AirPlay or Cast yet; set those delays by ear. The official Linux Player and Linux arm64 server are tested on a Raspberry Pi 4 (4 GB); Pi 3 and Pi 5 are not verified. HomePod and Apple TV are not supported. DLNA / UPnP renderer output is available; results can vary by device. Bit-perfect playback is not yet verified on real DACs. A PC or laptop connected to a TV is the reliable path for the on-screen UI. On iPhone, tap the page once to start the sound."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why does Windows SmartScreen warn me when I install WavWiz?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The installer isn't code-signed yet, so SmartScreen doesn't recognize it. If you downloaded it from the official WavWiz releases page on GitHub, click More info, then Run anyway. To double-check the file, compare its SHA-256 checksum with the one on the release page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who makes WavWiz, and was it built with AI?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "WavWiz is a hobby project by vdubbin74, who builds his own speakers and keeps an always-on Windows PC at home. He came up with WavWiz, set the spec, makes the design decisions and tests the builds at home. AI coding agents wrote the code, and AI helped write the docs and this site. The source is on GitHub under the MIT license."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where do I report bugs or ask questions?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Report bugs on GitHub Issues. For questions, ideas and setup help, use WavWiz Discussions on GitHub."
-            }
-          }
-        ]
-      }
-    ]
+<!DOCTYPE html><html lang="en" data-version="0.9.2" data-release-date="2026-12-26"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index, follow, max-image-preview:large"><title>WavWiz: Multi-zone mesh audio wizardry, for gear old and new</title><link rel="icon" href="assets/img/wavwiz-emblem-site.svg"><link rel="stylesheet" href="assets/shared.css?v=092"><link rel="stylesheet" href="assets/styles.css?v=092">
+<meta name="description" content="Multi-zone mesh audio wizardry, for gear old and new. WavWiz works without your own music library: AirPlay from any music app on your iPhone. Free for Windows, Linux AMD64, Raspberry Pi and Docker, with no cloud and no account.">
+<meta name="theme-color" content="#0b1020">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://wavwiz.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WavWiz">
+<meta property="og:title" content="WavWiz: Multi-zone mesh audio wizardry, for gear old and new">
+<meta property="og:description" content="Multi-zone mesh audio wizardry, for gear old and new. WavWiz works without your own music library: AirPlay from any music app on your iPhone. Free for Windows, Linux AMD64, Raspberry Pi and Docker, with no cloud and no account.">
+<meta property="og:url" content="https://wavwiz.com/">
+<meta property="og:image" content="https://wavwiz.com/assets/shots/desktop-queues.png">
+<meta property="og:image:alt" content="WavWiz Queues on a PC: Main Queue, Kitchen queue and Bathroom queue, each playing a different song.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WavWiz: Multi-zone mesh audio wizardry, for gear old and new">
+<meta name="twitter:description" content="Multi-zone mesh audio wizardry, for gear old and new. WavWiz works without your own music library: AirPlay from any music app on your iPhone. Free for Windows, Linux AMD64, Raspberry Pi and Docker, with no cloud and no account.">
+<meta name="twitter:image" content="https://wavwiz.com/assets/shots/desktop-queues.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "WavWiz",
+  "url": "https://wavwiz.com/",
+  "description": "Multi-zone mesh audio wizardry, for gear old and new. WavWiz works without your own music library: AirPlay from any music app on your iPhone. Free for Windows, Linux AMD64, Raspberry Pi and Docker, with no cloud and no account.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows, Linux",
+  "softwareVersion": "0.9.2",
+  "dateModified": "2026-12-26",
+  "downloadUrl": "https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/WavWiz-Setup-0.9.2.exe",
+  "installUrl": "https://github.com/vdubbin74/WavWiz/releases/tag/v0.9.2",
+  "releaseNotes": "https://github.com/vdubbin74/WavWiz/releases/tag/v0.9.2",
+  "license": "https://opensource.org/license/mit",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
-  <script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="watermark" aria-hidden="true"></div>
+}</script>
+</head><body id="top" class="opt-a"><header class="site-header"><div class="container header-inner"><a class="brand" href="#top" aria-label="WavWiz home"><img src="assets/img/wavwiz-emblem-site.svg" alt="" width="34" height="34"><span><span class="wm-wav">Wav</span><span class="wm-wiz">Wiz</span></span></a><nav class="site-nav" id="site-nav" aria-label="Main"><a href="#airplay">AirPlay</a><a href="#devices">Devices</a><a href="#how">How it works</a><a href="#queues">Queues</a><a href="#sound">Sound</a><a href="#scenes">Scenes</a><a href="#features">Features</a><a href="#new">What's new</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="#support">Support</a><a href="#download" class="nav-dl">Download</a></nav><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button></div></header>
 
-  <!-- ============ HEADER ============ -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="wordmark" href="#top" aria-label="WavWiz home" style="display:inline-flex;align-items:center;white-space:nowrap"><img class="wm-emblem" src="assets/img/wavwiz-emblem-site.svg" alt="" width="36" height="36" decoding="async"><span class="wm-wav">Wav</span><span class="wm-wiz">Wiz</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        <a href="#features">Features</a>
-        <a href="#devices">Speakers</a>
-        <a href="#new">What's new</a>
-        <a href="#visualizers">Visualizers</a>
-        <a href="#how">How it works</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#faq">FAQ</a>
-        <a href="#support">Support</a>
-        <a href="#download">Download</a>
-        <a class="btn btn-ghost btn-sm" href="https://github.com/vdubbin74/WavWiz" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          GitHub
-        </a>
-      </nav>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="warp" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="badge "><span class="bv-new">New</span><b>v<span data-ver>0.9.2</span> Beta</b><span class="bv-sep">·</span><span class="bv-date">Released <span data-reldate>Dec 26, 2026</span></span></span>
+      <h1 id="hero-title" class="hero-title"><span class="line">Multi-zone mesh audio wizardry,</span> <span class="line glow-text">for gear old and new.</span></h1>
+      <p class="hero-kicker">Your legacy amp, your home theater, and your new Wi-Fi and Bluetooth speakers, all playing in harmony.</p>
+      <p class="hero-sub">WavWiz plays your music on the devices around your house, with a redesigned desktop and iPhone layout. No cloud and no account.</p>
+      <div class="hero-ctas"><a class="btn btn-lg btn-primary" href="#download">Download</a><a class="btn btn-lg btn-ghost" href="#devices">See how it works</a></div>
+      <p class="hero-links"><span>Free</span><span>·</span><span>Windows, Linux AMD64, Raspberry Pi or Docker</span></p>
     </div>
+    <div class="hero-visual">
+      <figure class="shot hero-desk"><img src="assets/shots/desktop-queues.png" alt="WavWiz Queues on a PC: Main Queue, Kitchen queue and Bathroom queue, each playing a different song."></figure>
+      <div class="phone-shot hero-phone"><img src="assets/shots/phone-queues.png" alt="WavWiz Queues on an iPhone: three queues, each playing a different song."></div>
+    </div>
+  </div>
+</section>
+<div class="eq-strip" aria-hidden="true"></div>
+
+<section class="section" id="airplay" aria-labelledby="airplay-title"><div class="container">
+  <div class="nol">
+    <div class="nol-copy">
+      <p class="eyebrow">No library needed</p>
+      <h2 id="airplay-title">Works without <span class="accent-o">your own music library</span>.</h2>
+      <p class="section-lead">You don't need a folder of music files. Open any music app on your iPhone, iPad or Mac and AirPlay to <b>WavWiz – Everywhere</b>, or to a zone by its own name. When the AirPlay stream ends, the queue that was playing starts again.</p>
+    </div>
+    <div class="nol-side">
+      <div class="mini"><span class="k">AirPlay</span><b>From your phone</b><p>Pick WavWiz – Everywhere in the AirPlay list, like any AirPlay speaker.</p></div>
+      <div class="mini"><span class="k">Radio</span><b>Live stations</b><p>Search and save internet radio, then play it in any queue.</p></div>
+      <div class="mini"><span class="k">Library</span><b>Optional</b><p>Add local folders, NAS shares, or a Subsonic or Navidrome server later if you want one.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section alt" id="devices" aria-labelledby="devices-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">Devices</p>
+    <h2 id="devices-title">Works with what you <span class="accent-o">own</span>.</h2>
+    <p class="section-lead center-lead">Mix old and new gear in one system, including streamer boxes such as WiiM. Keep the speakers you already have.</p>
   </header>
+  <figure class="mesh"><figcaption class="mesh-title">How audio flows through a WavWiz mesh</figcaption><svg class="dia dia-wide" viewBox="0 0 1200 760" role="img" aria-labelledby="a-wt a-wd" xmlns="http://www.w3.org/2000/svg"><title id="a-wt">How audio flows through a WavWiz mesh</title><desc id="a-wd">Sources flow into the WavWiz server. The server plays them through queues, and each queue plays on the devices assigned to it. Zones are saved groups of devices.</desc><defs>
+<linearGradient id="aw-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#2ec4b6"/></linearGradient>
+<radialGradient id="aw-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2ec4b6" stop-opacity=".22"/><stop offset="1" stop-color="#2ec4b6" stop-opacity="0"/></radialGradient>
+<marker id="aw-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2ec4b6"/></marker>
+<marker id="aw-arro" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff7a45"/></marker>
+</defs><circle cx="560" cy="380" r="250" fill="url(#aw-glow)"/><rect x="24" y="70" width="236" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="142.0" y="97.0" text-anchor="middle" class="t" font-size="17">AirPlay in</text><text x="142.0" y="117.0" text-anchor="middle" class="s" font-size="13.5">iPhone, iPad or Mac</text><path d="M260 101.0 C 330 101.0, 380 380, 452 380" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8"/><rect x="24" y="174" width="236" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="142.0" y="201.0" text-anchor="middle" class="t" font-size="17">Internet radio</text><text x="142.0" y="221.0" text-anchor="middle" class="s" font-size="13.5">Stations in any queue</text><path d="M260 205.0 C 330 205.0, 380 380, 452 380" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8"/><rect x="24" y="278" width="236" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="142.0" y="305.0" text-anchor="middle" class="t" font-size="17">Local folders / NAS</text><text x="142.0" y="325.0" text-anchor="middle" class="s" font-size="13.5">Your own music files</text><path d="M260 309.0 C 330 309.0, 380 380, 452 380" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8"/><rect x="24" y="382" width="236" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="142.0" y="409.0" text-anchor="middle" class="t" font-size="17">Subsonic / Navidrome</text><text x="142.0" y="429.0" text-anchor="middle" class="s" font-size="13.5">A music server you run</text><path d="M260 413.0 C 330 413.0, 380 380, 452 380" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8"/><rect x="24" y="486" width="236" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="142.0" y="513.0" text-anchor="middle" class="t" font-size="17">Spotify Connect</text><text x="142.0" y="533.0" text-anchor="middle" class="s" font-size="13.5">Optional</text><path d="M260 517.0 C 330 517.0, 380 380, 452 380" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8"/><rect x="24" y="590" width="236" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="142.0" y="617.0" text-anchor="middle" class="t" font-size="17">PC sound or mic</text><text x="142.0" y="637.0" text-anchor="middle" class="s" font-size="13.5">Live input, plus Announce</text><path d="M260 621.0 C 330 621.0, 380 380, 452 380" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8"/><path d="M440 380 L470 380" stroke="#2ec4b6" stroke-width="2.2" marker-end="url(#aw-arr)"/><text x="142" y="42" text-anchor="middle" class="lbl" font-size="15">SOURCES</text><circle cx="560" cy="380" r="92" fill="#0f1730" stroke="url(#aw-hub)" stroke-width="4"/><text x="560" y="368" text-anchor="middle" class="t" font-size="25"><tspan fill="#ff7a45">Wav</tspan><tspan fill="#5be0d3">Wiz</tspan></text><text x="560" y="394" text-anchor="middle" class="t" font-size="17">server</text><text x="560" y="416" text-anchor="middle" class="s" font-size="12">Windows, Linux,</text>
+<text x="560" y="432" text-anchor="middle" class="s" font-size="12">Pi or Docker</text><path d="M652 380 L690 380" stroke="#2ec4b6" stroke-width="2.2" marker-end="url(#aw-arr)"/><rect x="694" y="344" width="128" height="72" rx="36.0" fill="#111a31" stroke="#ff7a45" stroke-width="1.6"/><text x="758.0" y="376.0" text-anchor="middle" class="t" font-size="19">Queues</text><text x="758.0" y="396.0" text-anchor="middle" class="s" font-size="13">Playback streams</text><rect x="696" y="470" width="124" height="72" rx="36.0" fill="#111a31" stroke="#ff7a45" stroke-width="1.6" stroke-dasharray="6 5"/><text x="758.0" y="502.0" text-anchor="middle" class="t" font-size="19">Zones</text><text x="758.0" y="522.0" text-anchor="middle" class="s" font-size="13">Saved groups</text><rect x="1010" y="40" width="176" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="1098.0" y="67.0" text-anchor="middle" class="t" font-size="16.5">Windows Player</text><text x="1098.0" y="87.0" text-anchor="middle" class="s" font-size="13">Any output the PC can use</text><path d="M826 380 C 1000 380, 996 71.0, 1006 71.0" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8" marker-end="url(#aw-arr)"/><rect x="1010" y="140" width="176" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="1098.0" y="167.0" text-anchor="middle" class="t" font-size="16.5">Phone or browser</text><text x="1098.0" y="187.0" text-anchor="middle" class="s" font-size="13">Its own output</text><path d="M826 380 C 1000 380, 996 171.0, 1006 171.0" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8" marker-end="url(#aw-arr)"/><rect x="1010" y="240" width="176" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="1098.0" y="267.0" text-anchor="middle" class="t" font-size="16.5">AirPlay speakers</text><text x="1098.0" y="287.0" text-anchor="middle" class="s" font-size="13">Streamers such as WiiM</text><path d="M826 380 C 1000 380, 996 271.0, 1006 271.0" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8" marker-end="url(#aw-arr)"/><rect x="1010" y="340" width="176" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="1098.0" y="367.0" text-anchor="middle" class="t" font-size="16.5">Google Cast</text><text x="1098.0" y="387.0" text-anchor="middle" class="s" font-size="13">Streamers and receivers</text><path d="M826 380 C 1000 380, 996 371.0, 1006 371.0" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8" marker-end="url(#aw-arr)"/><rect x="1010" y="440" width="176" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="1098.0" y="467.0" text-anchor="middle" class="t" font-size="16.5">DLNA / UPnP</text><text x="1098.0" y="487.0" text-anchor="middle" class="s" font-size="13">Network speakers and TVs</text><path d="M826 380 C 1000 380, 996 471.0, 1006 471.0" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8" marker-end="url(#aw-arr)"/><rect x="1010" y="540" width="176" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="1098.0" y="567.0" text-anchor="middle" class="t" font-size="16.5">Bluetooth</text><text x="1098.0" y="587.0" text-anchor="middle" class="s" font-size="13">Through a Player or phone</text><path d="M826 380 C 1000 380, 996 571.0, 1006 571.0" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8" marker-end="url(#aw-arr)"/><rect x="1010" y="640" width="176" height="62" rx="31.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="1098.0" y="667.0" text-anchor="middle" class="t" font-size="16.5">Vintage amp</text><text x="1098.0" y="687.0" text-anchor="middle" class="s" font-size="13">Through a PC output</text><path d="M826 380 C 1000 380, 996 671.0, 1006 671.0" fill="none" stroke="#2ec4b6" stroke-opacity=".75" stroke-width="1.8" marker-end="url(#aw-arr)"/><text x="1098" y="24" text-anchor="middle" class="lbl" font-size="15"></text><text x="1098" y="742" text-anchor="middle" class="lbl" font-size="15">DEVICES</text><text x="800" y="572" text-anchor="middle" class="s" font-size="14">Each queue plays on its assigned devices</text></svg><svg class="dia dia-narrow" viewBox="0 0 390 914" role="img" aria-labelledby="a-nt a-nd" xmlns="http://www.w3.org/2000/svg"><title id="a-nt">How audio flows through a WavWiz mesh</title><desc id="a-nd">Sources flow into the WavWiz server, then through queues to devices. Zones are saved groups of devices.</desc><defs>
+<linearGradient id="an-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#2ec4b6"/></linearGradient>
+<radialGradient id="an-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2ec4b6" stop-opacity=".22"/><stop offset="1" stop-color="#2ec4b6" stop-opacity="0"/></radialGradient>
+<marker id="an-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2ec4b6"/></marker>
+<marker id="an-arro" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff7a45"/></marker>
+</defs><text x="195.0" y="32" text-anchor="middle" class="lbl" font-size="15">SOURCES</text><rect x="10" y="46" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="100.0" y="72.0" text-anchor="middle" class="t" font-size="16">AirPlay in</text><text x="100.0" y="92.0" text-anchor="middle" class="s" font-size="12.5">iPhone, iPad or Mac</text><rect x="200" y="46" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="290.0" y="72.0" text-anchor="middle" class="t" font-size="16">Internet radio</text><text x="290.0" y="92.0" text-anchor="middle" class="s" font-size="12.5">Stations in any queue</text><rect x="10" y="116" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="100.0" y="142.0" text-anchor="middle" class="t" font-size="16">Local folders / NAS</text><text x="100.0" y="162.0" text-anchor="middle" class="s" font-size="12.5">Your own music files</text><rect x="200" y="116" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="290.0" y="142.0" text-anchor="middle" class="t" font-size="16">Subsonic / Navidrome</text><text x="290.0" y="162.0" text-anchor="middle" class="s" font-size="12.5">A music server you run</text><rect x="10" y="186" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="100.0" y="212.0" text-anchor="middle" class="t" font-size="16">Spotify Connect</text><text x="100.0" y="232.0" text-anchor="middle" class="s" font-size="12.5">Optional</text><rect x="200" y="186" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="290.0" y="212.0" text-anchor="middle" class="t" font-size="16">PC sound or mic</text><text x="290.0" y="232.0" text-anchor="middle" class="s" font-size="12.5">Live input, plus Announce</text><path d="M195.0 260 L195.0 286" stroke="#2ec4b6" stroke-width="2.2" marker-end="url(#an-arr)"/><circle cx="195.0" cy="368" r="150" fill="url(#an-glow)"/><circle cx="195.0" cy="368" r="78" fill="#0f1730" stroke="url(#an-hub)" stroke-width="4"/><text x="195.0" y="358" text-anchor="middle" class="t" font-size="23"><tspan fill="#ff7a45">Wav</tspan><tspan fill="#5be0d3">Wiz</tspan></text><text x="195.0" y="381" text-anchor="middle" class="t" font-size="16">server</text><text x="195.0" y="401" text-anchor="middle" class="s" font-size="11.5">Windows, Linux,</text>
+<text x="195.0" y="415" text-anchor="middle" class="s" font-size="11.5">Pi or Docker</text><path d="M195.0 446 L195.0 470" stroke="#2ec4b6" stroke-width="2.2" marker-end="url(#an-arr)"/><rect x="20" y="474" width="166" height="64" rx="32.0" fill="#111a31" stroke="#ff7a45" stroke-width="1.6"/><text x="103.0" y="502.0" text-anchor="middle" class="t" font-size="18">Queues</text><text x="103.0" y="522.0" text-anchor="middle" class="s" font-size="13">Playback streams</text><rect x="204" y="474" width="166" height="64" rx="32.0" fill="#111a31" stroke="#ff7a45" stroke-width="1.6"/><text x="287.0" y="502.0" text-anchor="middle" class="t" font-size="18">Zones</text><text x="287.0" y="522.0" text-anchor="middle" class="s" font-size="13">Saved groups</text><text x="195.0" y="560" text-anchor="middle" class="s" font-size="13.5">Each queue plays on its assigned devices</text><path d="M195.0 572 L195.0 596" stroke="#2ec4b6" stroke-width="2.2" marker-end="url(#an-arr)"/><text x="195.0" y="616" text-anchor="middle" class="lbl" font-size="15">DEVICES</text><rect x="10" y="628" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="100.0" y="654.0" text-anchor="middle" class="t" font-size="16">Windows Player</text><text x="100.0" y="674.0" text-anchor="middle" class="s" font-size="12.5">Any output the PC can use</text><rect x="200" y="628" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="290.0" y="654.0" text-anchor="middle" class="t" font-size="16">Phone or browser</text><text x="290.0" y="674.0" text-anchor="middle" class="s" font-size="12.5">Its own output</text><rect x="10" y="698" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="100.0" y="724.0" text-anchor="middle" class="t" font-size="16">AirPlay speakers</text><text x="100.0" y="744.0" text-anchor="middle" class="s" font-size="12.5">Streamers such as WiiM</text><rect x="200" y="698" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="290.0" y="724.0" text-anchor="middle" class="t" font-size="16">Google Cast</text><text x="290.0" y="744.0" text-anchor="middle" class="s" font-size="12.5">Streamers and receivers</text><rect x="10" y="768" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="100.0" y="794.0" text-anchor="middle" class="t" font-size="16">DLNA / UPnP</text><text x="100.0" y="814.0" text-anchor="middle" class="s" font-size="12.5">Network speakers and TVs</text><rect x="200" y="768" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="290.0" y="794.0" text-anchor="middle" class="t" font-size="16">Bluetooth</text><text x="290.0" y="814.0" text-anchor="middle" class="s" font-size="12.5">Through a Player or phone</text><rect x="105" y="838" width="180" height="60" rx="30.0" fill="#111a31" stroke="#2ec4b6" stroke-width="1.6"/><text x="195.0" y="864.0" text-anchor="middle" class="t" font-size="16">Vintage amp</text><text x="195.0" y="884.0" text-anchor="middle" class="s" font-size="12.5">Through a PC output</text></svg>
+    <figcaption class="mesh-cap">Sources flow into the WavWiz server. The server plays them through queues, and each queue plays on the devices assigned to it. Zones are saved groups of devices. Arrows show which way audio flows.</figcaption>
+  </figure>
+  <div class="cards cards-3 keep">
+    <article class="card"><h3>Keep your speakers</h3><p>WavWiz is software for the gear you already own. There is no new ecosystem to switch to.</p></article>
+    <article class="card"><h3>Mix brands in one system</h3><p>A PC, a phone, and AirPlay, Cast or DLNA speakers and streamer boxes, such as WiiM, can all be devices in the same setup.</p></article>
+    <article class="card"><h3>Add a device</h3><p>Use Add a device to find AirPlay, Cast and DLNA speakers on your network, or pair a PC, phone or browser.</p></article>
+  </div>
+  <p class="fine center">Brand names are examples, not promises. Some device types are still in testing.</p>
+</div></section>
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas class="warp" id="warp" aria-hidden="true"></canvas>
-      <div class="hero-glow hero-glow-a" data-parallax="0.25" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-b" data-parallax="-0.15" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
+<section class="section" id="how" aria-labelledby="how-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-title">Four steps to <span class="accent-o">multi-zone</span> sound.</h2>
+  </header>
+  <div class="cards cards-4 steps">
+    <article class="card"><span class="num">01</span><h3>Install the server</h3><p>Run WavWiz on a Windows PC, a Linux AMD64 PC, a Raspberry Pi, or in Docker, on a machine that stays on.</p></article>
+    <article class="card"><span class="num">02</span><h3>Add your devices</h3><p>Add the devices that will play audio, then group them into zones if you like.</p></article>
+    <article class="card"><span class="num">03</span><h3>Start a queue</h3><p>Pick the devices a queue plays on, then choose music from your library or radio, or AirPlay from your iPhone.</p></article>
+    <article class="card"><span class="num">04</span><h3>Control it from anywhere</h3><p>Open WavWiz in a browser on your phone or PC. Your phone is the remote.</p></article>
+  </div>
+</div></section>
 
-      <div class="container hero-inner">
-        <div class="hero-copy" data-parallax="0.12">
-          <a class="badge badge-ver" href="#new" aria-label="What's new in v0.8.3 Beta, released Dec 8, 2026"><span class="bv-new">New</span><b>v<span data-ver>0.8.3</span> Beta</b><span class="bv-sep" aria-hidden="true">·</span><span class="bv-date"><span class="bv-date-long">Released <span data-reldate>Dec 8, 2026</span></span><span class="bv-date-short" data-reldate-short>Dec 8</span></span><span class="bv-sep bv-sep-more" aria-hidden="true">·</span><span class="bv-more"><span class="bv-more-label">What&rsquo;s new </span><span class="bv-more-arrow" aria-hidden="true">&rarr;</span></span></a>
-          <h1 id="hero-title" class="hero-title">
-            <span class="line">Multi-zone mesh audio wizardry,</span>
-            <span class="line glow-text">for gear old and new.</span>
-          </h1>
-          <p class="hero-kicker">Your legacy amp, your home theater, and your new <span class="nowrap">Wi-Fi</span> and Bluetooth speakers, all playing in harmony.</p>
-          <p class="hero-sub">WavWiz links Windows PCs, Linux Players, phones, and streamers and receivers with AirPlay, Cast or DLNA into one free multi-room system, with no cloud and no lock-in. A Linux and Raspberry Pi Player is available now, tested on a Raspberry Pi 4.</p>
-          <div class="hero-ctas">
-            
-            <a class="btn btn-primary btn-lg" href="https://github.com/vdubbin74/WavWiz/releases/latest" target="_blank" rel="noopener">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 4.3 10 3.2v7.7H2V4.3Zm9-1.2L22 1.5v9.4H11V3.1ZM2 12h8v7.8l-8-1.1V12Zm9 0h11v10.5l-11-1.6V12Z"/></svg>
-              Download for Windows
-            </a>
-            <a class="btn btn-ghost btn-lg" href="https://github.com/vdubbin74/WavWiz" target="_blank" rel="noopener">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-              View on GitHub
-            </a>
-          </div>
-          <p class="hero-links"><span class="hero-fact">Free (MIT)</span><span aria-hidden="true">·</span><span class="hero-fact">64-bit Windows 10 or 11</span><span aria-hidden="true">·</span><a href="https://github.com/vdubbin74/WavWiz/releases/latest" target="_blank" rel="noopener">Release notes</a></p>
-        </div>
-
-      </div>
-
-      <a class="scroll-cue" href="#devices" aria-label="Scroll to the next section"><span></span></a>
-    </section>
-
-    <!-- ============ EQ STRIP ============ -->
-    <div class="eq-strip" aria-hidden="true">
-      <div class="eq-track" id="eq-track"></div>
+<section class="section alt" id="queues" aria-labelledby="queues-title"><div class="container">
+  <header class="section-head">
+    <p class="eyebrow">Devices, zones and queues</p>
+    <h2 id="queues-title">Every queue, <span class="accent-o">its own music</span>.</h2>
+    <p class="section-lead">Devices are the things that play audio. Zones are saved groups of devices, such as Kitchen or Living room. Queues hold the current song and what comes next, and each queue plays on the devices assigned to it. Queues and zones are separate: a queue can mix devices from different zones, and moving a device to another queue does not change its zone.</p>
+  </header>
+  <div class="split">
+    <div><div class="stack">
+      <article class="card"><span class="num">01</span><h3>Devices</h3><p>The Devices screen lists every device, grouped by zone, each with its own volume. A device belongs to one zone or can be ungrouped.</p></article>
+      <article class="card"><span class="num">02</span><h3>Zones</h3><p>A zone is a shortcut for selecting several devices together. Add a whole zone to a queue, or add devices one at a time.</p></article>
+      <article class="card"><span class="num">03</span><h3>Queues</h3><p>A device plays one queue at a time. Several queues can play different music at once, each with its own controls and queue volume. If the last device leaves a queue, it pauses and keeps its songs.</p></article>
+    </div></div>
+    <div class="split-shots">
+      <figure class="shot"><img src="assets/shots/desktop-devices-zones.png" alt="WavWiz Devices on a PC: five online devices grouped into Kitchen, Living room, Bathroom and Ungrouped, with the queue each zone is playing."></figure>
+      <div class="phone-shot"><img src="assets/shots/phone-devices-zones.png" alt="WavWiz Devices on an iPhone: devices grouped by zone, each with its own volume slider."></div>
     </div>
+  </div>
+</div></section>
 
-    <!-- ============ WORKS WITH / MESH ============ -->
-    <section class="section works" id="devices" aria-labelledby="devices-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">Speakers</p>
-          <h2 id="devices-title">Works with what you <span class="accent-o">own</span>.</h2>
-        </header>
-        <div class="scenario-grid reveal">
-          <article class="card scenario-card">
-            <h3>One house</h3>
-            <p>The vintage amp in the den runs off an old PC, the Sonos in the kitchen plays over AirPlay, and your phone covers the patio, all in sync.</p>
-          </article>
-          <article class="card scenario-card">
-            <h3>Multi-zone</h3>
-            <p>The AV receiver hooks up to a PC over HDMI, a WiiM drives the bookshelf stereo, and a Chromebook&rsquo;s browser plays in the garage.</p>
-          </article>
-        </div>
-        <p class="scenario-note">Tags mark what is still in testing or planned. Everything else on this page is in the current beta.</p>
+<section class="section" id="sound" aria-labelledby="sound-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">Audiophile device settings</p>
+    <h2 id="sound-title">Tune the sound of <span class="accent-o">each device</span>.</h2>
+    <p class="section-lead center-lead">Every device has its own Sound page and its own Output &amp; sync page. Changes play live on that device, and you can save them as a profile.</p>
+  </header>
+  <div class="sound-top">
+    <figure class="shot framed"><img src="assets/shots/desktop-device-eq-knobs.png" alt="WavWiz Sound settings for Living room PC on a PC: a 10-band equalizer with analog knobs and an EQ curve, plus Tone, Level and Loudness controls."><figcaption>Sound: the 10-band equalizer with analog knobs, the EQ curve, Tone, Level and Loudness.</figcaption></figure>
+    <div class="phone-shot"><img src="assets/shots/phone-device-eq-knobs.png" alt="WavWiz Sound settings on an iPhone: the EQ curve, all ten analog EQ knobs, and Tone and level controls."></div>
+  </div>
+  <div class="cards cards-3 sound-cards">
+    <article class="card"><h3>Equalizer · 10 bands</h3><p>Ten analog knobs, from 31 Hz to 16k Hz. Drag a knob, or double-click it for 0 dB. Turn the EQ on or off, lock it, pick a preset, flatten it, revert, or save your own EQ preset.</p></article>
+    <article class="card"><h3>EQ curve</h3><p>The line above the knobs draws the EQ curve, so you can see the shape of your adjustment across the bands.</p></article>
+    <article class="card"><h3>Tone, Level and Loudness</h3><p>Tone sets Bass, Treble and Balance. Level has Trim and an Auto pre-gain switch that takes back part of a boost so it does not clip. Loudness offers Classic, Equal-loudness and Gentle, with an Amount control.</p></article>
+  </div>
+  <div class="sound-two">
+    <figure class="shot framed tall"><img src="assets/shots/desktop-device-sound-full.png" alt="WavWiz Sound settings for Living room PC, full page: parametric EQ, room correction, FIR filter and Direct (no processing)."><figcaption>The full Sound page adds parametric EQ, room correction, the FIR filter and Direct mode.</figcaption></figure>
+    <figure class="shot framed"><img src="assets/shots/desktop-device-output-sync.png" alt="WavWiz Output and sync settings for Living room PC: output device, channel, delay and sync offset, calibrate, bit-perfect, connection and sync health, and reference."><figcaption>Output &amp; sync: output device, channel, delay, calibration and the reference device.</figcaption></figure>
+  </div>
+  <div class="cards cards-3 sound-cards">
+    <article class="card"><h3>Parametric EQ</h3><p>Add up to 16 bands on top of the 10-band EQ. Each band has a type (peak, shelves, low or high pass, and notch), a frequency, a Q and a gain.</p></article>
+    <article class="card"><h3>Room correction</h3><p>Import a filter file made by REW or Equalizer APO. It runs before the EQ.</p></article>
+    <article class="card"><h3>FIR filter</h3><p>Import an impulse response (.wav or text, up to 16,384 taps). It runs after the EQ. Marked Advanced.</p></article>
+    <article class="card"><h3>Direct (no processing)</h3><p>Turns off the EQ, Bass, Treble, Balance, Trim, Loudness, pre-gain and the limiter. Your settings are kept for when you turn Direct off.</p></article>
+    <article class="card"><h3>Output device and channel</h3><p>Choose the output device and play a test sound. Channel picks Left, Both or Right, and Left + Right in one zone make a stereo pair.</p></article>
+    <article class="card"><h3>Delay and calibration</h3><p>Delay / sync offset holds this device back so it plays in time with the reference. Calibrate measures it with a mic, checks it with a phone, or lets you line it up by ear.</p></article>
+    <article class="card"><h3>Reference device</h3><p>One device in a zone is the reference, and the other devices are measured against it. Change the reference when you need to.</p></article>
+    <article class="card"><h3>Bit-perfect</h3><p>Plays the file untouched at its native rate, and turns EQ and processing off while it is on. Choose DAC volume or Fixed 100%.</p></article>
+    <article class="card"><h3>Connection &amp; sync health</h3><p>Shows the link, sync error, buffer, underruns, drops, reconnects and hard resyncs for the device.</p></article>
+  </div>
+</div></section>
 
-        <figure class="mesh-diagram reveal">
-          <svg class="mesh-wide" viewBox="0 0 1200 1083" role="img" aria-labelledby="mesh-title mesh-desc">
-                        <title id="mesh-title">How audio flows through a WavWiz mesh</title>
-                        <desc id="mesh-desc">Arrows show which way audio flows. Two-way arrows mean audio also comes back, such as PC sound, a mic or Announce going into the server. The browser player uses whatever output the device is set to: built-in speaker, Bluetooth, or HDMI, analog or optical on some Macs, Chromebooks and PCs. AirPlay 1 speakers such as Sonos can join a zone, and AirPlay 2 is in testing. AirPlay in works on Windows and on the Linux server packages (tested on a Raspberry Pi 4). Brands are examples, not promises.</desc>
-                        <defs>
-              <linearGradient id="mw-hub" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#FF3C00"/>
-                <stop offset="1" stop-color="#12D6C2"/>
-              </linearGradient>
-              <filter id="mw-glow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3.5" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <marker id="mw-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                <path d="M0 1.2 L10 5 L0 8.8 Z" fill="#12D6C2"/>
-              </marker>
-              <marker id="mw-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                <path d="M0 1.2 L10 5 L0 8.8 Z" fill="#FF3C00"/>
-              </marker>
-            </defs>
-            <g filter="url(#mw-glow)"><ellipse cx="600.0" cy="520.0" rx="114.0" ry="114.0" fill="#131a2e" stroke="url(#mw-hub)" stroke-width="3"/></g>
-            <text x="600.0" y="513.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="22" font-weight="700">WavWiz</text>
-            <text x="600.0" y="531.9" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="14">server</text>
-            <text x="600.0" y="554.0" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">Windows · Linux · Docker</text>
-            <path d="M551.7 416.3 L512.1 347.8" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M493.5 355.6 L533.1 424.1" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M534.3 613.7 L494.8 682.2" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M510.9 694.4 L550.4 625.9" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M424.0 520.0 L483.5 520.0" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M355.3 629.0 L493.6 567.4" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M657.0 421.3 L696.6 352.8" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M714.0 520.0 L773.5 520.0" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M657.0 618.7 L696.6 687.2" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M493.9 205.4 L520.1 146.6" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M444.6 202.3 L430.5 135.9" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M397.7 218.1 L360.3 182.0" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M359.4 286.3 L338.0 287.8" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M387.1 333.0 L350.1 359.8" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M271.2 266.6 L244.6 221.9" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M293.3 171.9 L277.4 177.4" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M271.7 374.1 L260.3 372.0" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M763.6 203.5 L770.9 181.2" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M714.4 203.5 L688.0 122.2" fill="none" stroke="#FF3C00" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-orange)"/>
-            <path d="M961.7 475.5 L979.0 466.3" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M961.7 564.5 L979.0 573.7" fill="none" stroke="#FF3C00" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-orange)"/>
-            <path d="M211.3 571.6 L232.6 561.7" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M198.0 520.0 L217.5 520.0" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M209.5 467.6 L232.6 478.3" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M385.8 813.4 L366.5 826.9" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M430.9 835.3 L408.6 890.4" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M474.6 838.1 L493.3 943.9" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <path d="M780.2 832.1 L792.9 854.2" fill="none" stroke="#12D6C2" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mw-teal)"/>
-            <text x="501.2" y="388.9" text-anchor="middle" fill="#12D6C2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">PC sound / mic</text>
-            <text x="501.2" y="404.9" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">and Announce</text>
-            <text x="542.8" y="667.1" text-anchor="middle" fill="#12D6C2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Announce</text>
-            <ellipse cx="461.0" cy="279.2" rx="102.0" ry="78.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2.2"/>
-            <text x="461.0" y="285.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="16" font-weight="700">Windows Player</text>
-            <ellipse cx="739.0" cy="279.2" rx="102.0" ry="78.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2.2"/>
-            <text x="739.0" y="276.5" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="15" font-weight="700">Streamers &amp; receivers</text>
-            <text x="739.0" y="292.6" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">such as WiiM</text>
-            <ellipse cx="878.0" cy="520.0" rx="102.0" ry="78.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2.2"/>
-            <text x="878.0" y="517.6" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="16" font-weight="700">AirPlay speakers</text>
-            <text x="878.0" y="534.0" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">such as Sonos</text>
-            <ellipse cx="322.0" cy="520.0" rx="102.0" ry="78.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2.2"/>
-            <text x="322.0" y="525.4" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="16" font-weight="700">Sources</text>
-            <ellipse cx="461.0" cy="760.8" rx="102.0" ry="78.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2.2"/>
-            <text x="461.0" y="751.4" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="15" font-weight="700">Phone / browser</text>
-            <text x="461.0" y="766.6" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="12">Phone, Mac,</text>
-            <text x="461.0" y="781.0" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="12">Chromebook, any PC</text>
-            <ellipse cx="739.0" cy="760.8" rx="102.0" ry="78.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2.2"/>
-            <text x="739.0" y="758.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="15" font-weight="700">Linux / Pi Player</text>
-            <text x="739.0" y="774.1" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">Raspberry Pi 4 (4 GB)</text>
-            <ellipse cx="289.4" cy="658.3" rx="92.0" ry="42.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.8"/>
-            <text x="289.4" y="649.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="14" font-weight="700">AirPlay in</text>
-            <text x="289.4" y="664.1" text-anchor="middle" fill="#e9edf7" font-family="Inter, system-ui, sans-serif" font-size="12">iPhone, iPad or Mac</text>
-            <text x="289.4" y="677.6" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="11">Windows and Linux</text>
-            <ellipse cx="532.4" cy="118.9" rx="52.0" ry="26.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="532.4" y="123.3" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Bluetooth</text>
-            <ellipse cx="424.5" cy="107.6" rx="50.0" ry="26.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="424.5" y="111.9" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">USB DAC</text>
-            <ellipse cx="334.8" cy="157.3" rx="50.0" ry="26.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="334.8" y="161.7" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Optical</text>
-            <ellipse cx="285.9" cy="291.5" rx="50.0" ry="26.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="285.9" y="295.9" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Analog</text>
-            <ellipse cx="319.0" cy="382.4" rx="50.0" ry="26.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="319.0" y="386.8" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">HDMI</text>
-            <ellipse cx="228.4" cy="194.6" rx="60.0" ry="26.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="228.4" y="199.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Vintage amp</text>
-            <ellipse cx="781.9" cy="147.1" rx="76.0" ry="32.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="781.9" y="143.7" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Amp /</text>
-            <text x="781.9" y="159.3" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">powered speakers</text>
-            <ellipse cx="676.9" cy="88.2" rx="68.0" ry="32.0" fill="#131a2e" stroke="#FF3C00" stroke-width="1.6"/>
-            <text x="676.9" y="85.4" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="700">Cast</text>
-            <text x="676.9" y="100.1" text-anchor="middle" fill="#FF3C00" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">In testing</text>
-            <ellipse cx="1025.1" cy="441.8" rx="70.0" ry="30.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="1025.1" y="446.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">AirPlay 1</text>
-            <ellipse cx="1028.4" cy="599.9" rx="76.0" ry="32.0" fill="#131a2e" stroke="#FF3C00" stroke-width="1.6"/>
-            <text x="1028.4" y="597.1" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="700">AirPlay 2</text>
-            <text x="1028.4" y="611.8" text-anchor="middle" fill="#FF3C00" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">In testing</text>
-            <ellipse cx="165.5" cy="593.0" rx="68.0" ry="29.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="165.5" y="597.4" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Local / NAS</text>
-            <ellipse cx="126.0" cy="520.0" rx="72.0" ry="29.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="126.0" y="524.4" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Internet radio</text>
-            <ellipse cx="160.5" cy="444.7" rx="70.0" ry="32.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="160.5" y="441.3" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Subsonic /</text>
-            <text x="160.5" y="456.9" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Navidrome</text>
-            <ellipse cx="326.2" cy="855.1" rx="70.0" ry="32.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="326.2" y="851.7" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Built-in</text>
-            <text x="326.2" y="867.3" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">speaker</text>
-            <ellipse cx="396.5" cy="920.3" rx="62.0" ry="28.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="396.5" y="924.7" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">Bluetooth</text>
-            <ellipse cx="502.5" cy="996.2" rx="94.0" ry="50.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="502.5" y="979.8" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">HDMI / analog /</text>
-            <text x="502.5" y="994.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">optical</text>
-            <text x="502.5" y="1007.7" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="11">on Mac, Chromebook, PC</text>
-            <text x="502.5" y="1020.9" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="11">depending on model</text>
-            <ellipse cx="196.9" cy="360.9" rx="66.0" ry="28.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="196.9" y="365.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="600">AV receiver</text>
-            <ellipse cx="812.1" cy="887.4" rx="74.0" ry="32.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.6"/>
-            <text x="812.1" y="884.6" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="13" font-weight="700">Vintage amp</text>
-            <text x="812.1" y="899.2" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="12">via Pi + DAC</text>
-                      </svg>
+<section class="section alt" id="nowplaying" aria-labelledby="np-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">Now Playing</p>
+    <h2 id="np-title">Album ring or <span class="accent-t">live visualizers</span>.</h2>
+    <p class="section-lead center-lead">Now Playing shows the album cover with a live ring around it, or one of eight visualizers, including Spectrum and VU meters.</p>
+  </header>
+  <div class="np-grid">
+    <figure class="shot framed"><img src="assets/shots/desktop-now-playing-album-ring.png" alt="WavWiz Now Playing on a PC: the album cover with a live ring of bars around it."><figcaption>Cover with the album ring</figcaption></figure>
+    <div class="phone-shot"><img src="assets/shots/phone-now-playing-album-ring.png" alt="WavWiz Now Playing on an iPhone: the album cover with the album ring."></div>
+  </div>
+  <div class="np-two">
+    <figure class="shot framed"><img src="assets/shots/desktop-now-playing-visualizer-spectrum.png" alt="WavWiz Now Playing visualizer on a PC: the Spectrum visualizer."><figcaption>Spectrum visualizer</figcaption></figure>
+    <figure class="shot framed"><img src="assets/shots/desktop-now-playing-visualizer-vu-meters.png" alt="WavWiz Now Playing visualizer on a PC: the VU meters visualizer."><figcaption>VU meters visualizer</figcaption></figure>
+  </div>
+</div></section>
 
-          <svg class="mesh-narrow" viewBox="0 0 390 1134" role="img" aria-labelledby="mesh-title-sm mesh-desc-sm">
-                        <title id="mesh-title-sm">How audio flows through a WavWiz mesh</title>
-                        <desc id="mesh-desc-sm">Arrows show which way audio flows. Two-way arrows mean audio also comes back, such as PC sound, a mic or Announce going into the server. The browser player uses whatever output the device is set to: built-in speaker, Bluetooth, or HDMI, analog or optical on some Macs, Chromebooks and PCs. AirPlay 1 speakers such as Sonos can join a zone, and AirPlay 2 is in testing. AirPlay in works on Windows and on the Linux server packages (tested on a Raspberry Pi 4). Brands are examples, not promises.</desc>
-                        <defs>
-              <linearGradient id="mn-hub" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#FF3C00"/>
-                <stop offset="1" stop-color="#12D6C2"/>
-              </linearGradient>
-              <filter id="mn-glow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3.5" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <marker id="mn-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                <path d="M0 1.2 L10 5 L0 8.8 Z" fill="#12D6C2"/>
-              </marker>
-              <marker id="mn-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                <path d="M0 1.2 L10 5 L0 8.8 Z" fill="#FF3C00"/>
-              </marker>
-            </defs>
-            <path d="M107.5 96.5 L137.1 82.8" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M195.0 94.0 L195.0 86.0" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M282.5 96.5 L252.9 82.8" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <text x="195.0" y="964.0" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="11">On Mac, Chromebook or PC, depending on the model.</text>
-            <text x="195.0" y="978.0" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="11">The browser uses the system output.</text>
-            <path d="M195.0 202.0 L195.0 235.5" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M45.0 56.0 H16.0 V259.8 H147.2" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <text x="179.0" y="220.0" text-anchor="end" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="12">into the server</text>
-            <path d="M203.0 354.0 V379.5" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M187.0 382.0 V356.5" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <text x="173.0" y="360.0" text-anchor="end" fill="#12D6C2" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">PC sound / mic</text>
-            <text x="173.0" y="378.0" text-anchor="end" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="12">and Announce</text>
-            <path d="M126.3 442.4 L81.5 461.0" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M157.6 445.0 L143.3 456.8" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M195.0 446.0 L195.0 453.5" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M232.4 445.0 L246.7 456.8" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M263.7 442.4 L308.5 461.0" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M75.4 484.0 L106.3 502.2" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M150.7 481.0 L218.6 504.6" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M212.7 485.1 L234.8 501.5" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M253.0 296.0 H353.0 V555.5 H195.0" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M353.0 558.0 V689.5 H195.0" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M155.6 624.8 L143.4 635.0" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M234.4 624.8 L246.6 635.0" fill="none" stroke="#FF3C00" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-orange)"/>
-            <path d="M155.6 758.8 L143.4 769.0" fill="none" stroke="#FF3C00" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-orange)"/>
-            <path d="M234.4 758.8 L246.6 769.0" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M137.0 296.0 H37.0 V823.5 H195.0" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M185.0 826.0 H47.0 V304.0 H134.5" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <text x="45.0" y="821.0" text-anchor="start" fill="#12D6C2" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Announce</text>
-            <path d="M130.7 902.4 L105.6 916.6" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M195.0 906.0 L195.0 913.5" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M259.3 902.4 L284.4 916.6" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M253.0 310.0 H365.0 V989.5 H195.0" fill="none" stroke="#12D6C2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <path d="M195.0 1056.0 L195.0 1063.5" fill="none" stroke="#12D6C2" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter" marker-end="url(#mn-teal)"/>
-            <g filter="url(#mn-glow)"><ellipse cx="195.0" cy="296.0" rx="58.0" ry="58.0" fill="#131a2e" stroke="url(#mn-hub)" stroke-width="3"/></g>
-            <text x="195.0" y="290.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="18" font-weight="700">WavWiz</text>
-            <text x="195.0" y="307.2" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">server</text>
-            <text x="195.0" y="324.0" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="11">Windows · Linux · Docker</text>
-            <ellipse cx="195.0" cy="56.0" rx="150.0" ry="28.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2"/>
-            <text x="195.0" y="61.4" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="16" font-weight="700">Sources</text>
-            <ellipse cx="78.3" cy="110.0" rx="54.3" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="78.3" y="114.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Local / NAS</text>
-            <ellipse cx="195.0" cy="110.0" rx="54.3" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="195.0" y="114.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Internet radio</text>
-            <ellipse cx="311.7" cy="110.0" rx="54.3" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="311.7" y="106.8" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Subsonic /</text>
-            <text x="311.7" y="121.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Navidrome</text>
-            <ellipse cx="195.0" cy="168.0" rx="150.0" ry="34.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2"/>
-            <text x="195.0" y="158.6" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="15" font-weight="700">AirPlay in</text>
-            <text x="195.0" y="173.8" text-anchor="middle" fill="#e9edf7" font-family="Inter, system-ui, sans-serif" font-size="12">iPhone, iPad or Mac</text>
-            <text x="195.0" y="188.2" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="12">Windows and Linux</text>
-            <ellipse cx="195.0" cy="414.0" rx="150.0" ry="32.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2"/>
-            <text x="195.0" y="419.8" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="16" font-weight="700">Windows Player</text>
-            <ellipse cx="55.0" cy="472.0" rx="31.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="55.0" y="476.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">HDMI</text>
-            <ellipse cx="125.0" cy="472.0" rx="31.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="125.0" y="476.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Analog</text>
-            <ellipse cx="195.0" cy="472.0" rx="31.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="195.0" y="476.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Optical</text>
-            <ellipse cx="265.0" cy="472.0" rx="31.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="265.0" y="476.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">USB DAC</text>
-            <ellipse cx="335.0" cy="472.0" rx="31.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="335.0" y="476.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Bluetooth</text>
-            <ellipse cx="133.0" cy="518.0" rx="58.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="133.0" y="522.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">AV receiver</text>
-            <ellipse cx="257.0" cy="518.0" rx="58.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="257.0" y="522.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Vintage amp</text>
-            <ellipse cx="195.0" cy="592.0" rx="150.0" ry="34.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2"/>
-            <text x="195.0" y="589.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="15" font-weight="700">AirPlay speakers</text>
-            <text x="195.0" y="605.4" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">such as Sonos</text>
-            <ellipse cx="123.0" cy="652.0" rx="68.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="123.0" y="656.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">AirPlay 1</text>
-            <ellipse cx="267.0" cy="652.0" rx="68.0" ry="16.0" fill="#131a2e" stroke="#FF3C00" stroke-width="1.5"/>
-            <text x="267.0" y="648.8" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">AirPlay 2</text>
-            <text x="267.0" y="663.2" text-anchor="middle" fill="#FF3C00" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">In testing</text>
-            <ellipse cx="195.0" cy="726.0" rx="150.0" ry="34.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2"/>
-            <text x="195.0" y="723.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="15" font-weight="700">Streamers &amp; receivers</text>
-            <text x="195.0" y="739.4" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">such as WiiM</text>
-            <ellipse cx="123.0" cy="786.0" rx="68.0" ry="16.0" fill="#131a2e" stroke="#FF3C00" stroke-width="1.5"/>
-            <text x="123.0" y="782.8" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Cast</text>
-            <text x="123.0" y="797.2" text-anchor="middle" fill="#FF3C00" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">In testing</text>
-            <ellipse cx="267.0" cy="786.0" rx="68.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="267.0" y="790.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Amp / speakers</text>
-            <ellipse cx="195.0" cy="866.0" rx="154.0" ry="40.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2"/>
-            <text x="195.0" y="856.6" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="15" font-weight="700">Phone / browser</text>
-            <text x="195.0" y="871.8" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="12">Phone, Mac,</text>
-            <text x="195.0" y="886.2" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="12">Chromebook, any PC</text>
-            <ellipse cx="78.3" cy="932.0" rx="54.3" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="78.3" y="936.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Built-in speaker</text>
-            <ellipse cx="195.0" cy="932.0" rx="54.3" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="195.0" y="936.0" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Bluetooth</text>
-            <ellipse cx="311.7" cy="932.0" rx="54.3" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="311.7" y="928.8" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">HDMI / analog /</text>
-            <text x="311.7" y="943.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">optical</text>
-            <ellipse cx="195.0" cy="1024.0" rx="150.0" ry="32.0" fill="#131a2e" stroke="#12D6C2" stroke-width="2"/>
-            <text x="195.0" y="1021.2" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="15" font-weight="700">Linux / Pi Player</text>
-            <text x="195.0" y="1037.4" text-anchor="middle" fill="#9aa5c0" font-family="Inter, system-ui, sans-serif" font-size="13">Raspberry Pi 4 (4 GB)</text>
-            <ellipse cx="195.0" cy="1082.0" rx="100.0" ry="16.0" fill="#131a2e" stroke="#12D6C2" stroke-width="1.5"/>
-            <text x="195.0" y="1078.8" text-anchor="middle" fill="#e9edf7" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">Vintage amp</text>
-            <text x="195.0" y="1093.2" text-anchor="middle" fill="#9aa5c0" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="12" font-weight="600">via Pi + DAC</text>
-                      </svg>
-          <figcaption>Arrows show which way audio flows. Two-way arrows mean audio also comes back, such as PC sound, a mic or Announce going into the server. The browser player uses whatever output the device is set to: built-in speaker, Bluetooth, or HDMI, analog or optical on some Macs, Chromebooks and PCs. AirPlay 1 speakers such as Sonos can join a zone, and AirPlay 2 is in testing. AirPlay in works on Windows and on the Linux server packages (tested on a Raspberry Pi 4). Brands are examples, not promises.</figcaption>
-          <ul class="mesh-legend">
-            <li><span class="mesh-swatch mesh-swatch-arrow" aria-hidden="true"></span> Arrow = audio direction</li>
-            <li><span class="mesh-swatch mesh-swatch-twoway" aria-hidden="true"></span> Two-way</li>
-            <li><span class="mesh-swatch is-test">In testing</span></li>
-          </ul>
-        </figure>
-
-        <div class="compat-strip" aria-labelledby="compat-title">
-          <h3 id="compat-title" class="compat-title">Sources and speakers</h3>
-          <p class="compat-lead">A short map of what plugs in. Tags mark only what is still in testing or planned.</p>
-          <div class="compat-cols">
-            <div class="compat-col">
-              <h4 id="compat-sources">Sources</h4>
-              <ul class="compat-list">
-                <li>
-                  <div class="compat-name">Local / NAS</div>
-                  <p class="compat-note">Folders and shares on the server.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Internet radio</div>
-                  <p class="compat-note">Stream stations into any zone.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Subsonic / Navidrome</div>
-                  <p class="compat-note">Optional remote music libraries.</p>
-                </li>
-                <li>
-                  <div class="compat-name">AirPlay in</div>
-                  <p class="compat-note">iPhone, iPad or Mac into the server.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Spotify Connect</div>
-                  <p class="compat-note">Optional. Unofficial, off by default, needs Premium.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Live sources</div>
-                  <p class="compat-note">A Player can stream that computer&rsquo;s sound or mic.</p>
-                </li>
-              </ul>
-            </div>
-            <div class="compat-col">
-              <h4 id="compat-speakers">Speakers</h4>
-              <ul class="compat-list">
-                <li>
-                  <div class="compat-name">Windows Player</div>
-                  <p class="compat-note">Plays to any output Windows can use.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Linux &amp; Raspberry Pi Player</div>
-                  <p class="compat-note">Official app. Tested on a Raspberry Pi 4.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Browser</div>
-                  <p class="compat-note">Phone, tablet, Mac, Chromebook or PC.</p>
-                </li>
-                <li>
-                  <div class="compat-name">AirPlay 1</div>
-                  <p class="compat-note">Streamers and receivers with AirPlay 1.</p>
-                </li>
-                <li>
-                  <div class="compat-name">AirPlay 2</div>
-                  <span class="status status-test">In testing</span>
-                  <p class="compat-note">Off by default. HomePod and Apple TV are not supported.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Google Cast</div>
-                  <span class="status status-test">In testing</span>
-                  <p class="compat-note">Streamers and receivers with Cast.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Bluetooth</div>
-                  <p class="compat-note">Via a Player or a phone. Set a delay.</p>
-                </li>
-                <li>
-                  <div class="compat-name">DLNA / UPnP</div>
-                  <p class="compat-note">Renderers can join a zone. Results can vary.</p>
-                </li>
-                <li>
-                  <div class="compat-name">Vintage amps</div>
-                  <p class="compat-note">Hook one up to a PC or Linux Player.</p>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="compat-also">
-            <h4>Also</h4>
-            <ul class="compat-list">
-              <li>
-                <div class="compat-name">Home Assistant</div>
-                <p class="compat-note">Control playback with a token.</p>
-              </li>
-              <li>
-                <div class="compat-name">Pi and DAC DIY guide</div>
-                <span class="status status-planned">Planned</span>
-                <p class="compat-note">A guide for hooking a vintage amp to a Pi and DAC.</p>
-              </li>
-            </ul>
-          </div>
-          <details class="prose-details compat-more" id="compat-more">
-            <summary>More about sources and speakers</summary>
-            <div class="prose-details-body">
-              <p><b>Windows Player.</b> Plays to any output Windows can use. A vintage amp can hook up to that PC&rsquo;s analog or optical output. An AV receiver can hook up over HDMI.</p>
-              <p><b>Linux &amp; Raspberry Pi Player.</b> An official Player app (x64 and arm64) pairs with a WavWiz server and shows up as a speaker, like the Windows Player. Tested on a Raspberry Pi 4 (4 GB). Pi 3 and Pi 5 are not verified.</p>
-              <p><b>Browser.</b> Open the page in a browser. No app to install. Plays through the device&rsquo;s current system output &mdash; the built-in speaker, a paired Bluetooth speaker, or HDMI, analog or optical on a Mac, Chromebook or PC, depending on the model. WavWiz does not pick that output in the browser. EQ applies to WavWiz Players only.</p>
-              <p><b>AirPlay in.</b> Works on a Windows server, on the Linux server packages (tested on a Raspberry Pi 4), and in the 0.8.3 Docker image. Host networking is recommended so phones can find the Docker receiver.</p>
-              <p><b>AirPlay speakers.</b> Streamers and receivers with AirPlay, such as WiiM, can join a zone. AirPlay 1 output works. AirPlay 2 output is in testing and off by default. HomePod and Apple TV are not supported. Brands are examples, not promises.</p>
-              <p><b>Google Cast.</b> Streamers and receivers with Google Cast, such as WiiM, can join a zone. Still in testing. Brands are examples, not promises.</p>
-              <p><b>Bluetooth.</b> Bluetooth adds lag, whether it is on a Windows Player or a phone. Give that device a delay.</p>
-              <p><b>Spotify Connect.</b> Unofficial, off by default, and needs Premium. Runs on Windows and Linux servers (tested on a Raspberry Pi 4), and in the 0.8.3 Docker image.</p>
-              <p><b>Live sources.</b> From a WavWiz Player (Windows, Linux or a Raspberry Pi 4), stream that computer&rsquo;s own sound or its microphone to any zone.</p>
-              <p><b>DLNA / UPnP.</b> DLNA and UPnP renderers can join a zone. Reachable speakers show amber Standby, and moving one into a zone reconnects it. A per-device setting, Wake DLNA device when playing, uses eISCP for Onkyo, Pioneer and Integra receivers, and Wake-on-LAN for others (on by default for LG, Samsung and Sony TVs). Parking a speaker no longer knocks those TVs out of DLNA. Brand names are examples; results can vary by device.</p>
-              <p><b>Home Assistant.</b> Control playback with a token. An optional custom component is available; it is not on HACS yet.</p>
-              <p><b>Vintage amps.</b> Hook one up to a PC or Linux Player&rsquo;s analog or optical output. A Pi and DAC DIY guide is still planned.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="norip" id="norip">
-          <header class="norip-head reveal">
-            <h3 id="norip-title">No rip and replace</h3>
-            <p>Keep what you have. Mix brands in one system. Line them up so they play as one.</p>
-          </header>
-          <div class="norip-grid">
-            <article class="card norip-item reveal">
-              <h4>Keep your speakers</h4>
-              <p>WavWiz is software for the speakers you already own. There is no new ecosystem to switch to.</p>
-            </article>
-            <article class="card norip-item reveal">
-              <h4>Mix brands in one system</h4>
-              <p>Put a PC, a phone and an AirPlay or Cast speaker in the same zone, or give each room its own queue.</p>
-            </article>
-            <article class="card norip-item reveal">
-              <h4>Delay, volume and EQ</h4>
-              <p>Every speaker gets its own delay and volume so they play in sync, plus EQ on WavWiz Players. AirPlay and Cast speakers can&rsquo;t be auto-calibrated yet &mdash; set those delays by ear.</p>
-            </article>
-          </div>
-        </div>
-
-        <figure class="shot works-shot reveal">
-          <img src="assets/img/wavwiz-080-devices.webp" srcset="assets/img/wavwiz-080-devices-960.webp 960w, assets/img/wavwiz-080-devices.webp 1600w" sizes="(max-width: 1200px) calc(100vw - 36px), 900px" width="1600" height="1500" loading="lazy" decoding="async" alt="The expanded Devices view in WavWiz: Scenes and Schedules on the left, the Everywhere zone's settings in the middle with Studio, Living Room, Kitchen and Office TV, and the zone tree on the right with Bedroom, Basement Pi, Patio Phone, Jukebox, and Unassigned speakers Den and Guest Room.">
-          <figcaption>Devices: one place to group the speakers you already own.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ HOW IT WORKS ============ -->
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">How it works</p>
-          <h2 id="how-title">Four steps to <span class="accent-o">multi-zone</span> sound.</h2>
-        </header>
-        <ol class="steps">
-          <li class="card step reveal">
-            <span class="step-num">01</span>
-            <h3>Install it on one PC</h3>
-            <p>Install it on a Windows 10 or 11 PC that stays on, or run the optional Linux or Docker server. Point it at a folder or NAS share if you have a library &mdash; it&rsquo;s optional.</p>
-          </li>
-          <li class="card step reveal">
-            <span class="step-num">02</span>
-            <h3>Add your speakers</h3>
-            <p>Use what you already own. <a href="#devices">Works with what you own</a> shows what is in testing, what is planned, and the rest of the current beta.</p>
-            <div class="step-media"><img src="assets/img/wavwiz-080-devices-column.webp" width="378" height="1368" loading="lazy" decoding="async" alt="WavWiz Devices in Midnight Neon: master volume, the Everywhere zone playing Amber Hall through Studio, Living Room, Kitchen and Office TV, plus Bedroom, Basement Pi, Patio Phone, an empty Jukebox, and Unassigned speakers Den and Guest Room."></div>
-          </li>
-          <li class="card step reveal">
-            <span class="step-num">03</span>
-            <h3>Make zones and line them up</h3>
-            <p>Group speakers into zones. Set each speaker&rsquo;s delay by ear, or use Calibrate speakers with a PC mic. AirPlay and Cast speakers are set by ear for now.</p>
-            <div class="step-media"><img src="assets/img/wavwiz-080-zone-editor.webp" width="792" height="852" loading="lazy" decoding="async" alt="The WavWiz zone editor for Everywhere: name and Rename, Amber Hall playing, zone volume, its queue, Studio, Living Room, Kitchen and Office TV each with a Remove button, and phone casting options for AirPlay and Spotify Connect."></div>
-          </li>
-          <li class="card step reveal">
-            <span class="step-num">04</span>
-            <h3>Play from anywhere</h3>
-            <p>Play your library, internet radio, or AirPlay from an iPhone, iPad or Mac to one zone or to &ldquo;WavWiz &ndash; Everywhere.&rdquo; Your phone is the remote.</p>
-            <div class="step-media"><img src="assets/img/wavwiz-080-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="WavWiz on a phone in Midnight Neon: Now Playing on Everywhere, abstract cover art for Amber Hall by Cedar Frequency, seek bar, transport, volume, and a Remote badge that this phone is silent."></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ ZONES ============ -->
-    <section class="section section-alt" id="zones" aria-labelledby="zones-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">Zones</p>
-          <h2 id="zones-title">Every zone, <span class="accent-o">its own music</span>.</h2>
-        </header>
-        <div class="spot-grid">
-          <article class="card spot reveal" aria-labelledby="spot-zone-own">
-            <div class="feature-ico ico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-            <p class="spot-tag">Multi-room</p>
-            <h3 id="spot-zone-own">A different playlist in every zone</h3>
-            <p>Group speakers into zones like Kitchen or Office. Each zone can play its own queue, and you can drag songs into any of them from the Library or your phone.</p>
-          </article>
-          <article class="card spot reveal" aria-labelledby="spot-zone-link">
-            <div class="feature-ico ico-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-            <p class="spot-tag spot-tag-t">Or all together</p>
-            <h3 id="spot-zone-link">Link zones for one sound</h3>
-            <p>Link zones to share one queue and play in sync, or split a zone off when it wants its own music. AirPlay from an iPhone, iPad or Mac to one zone, or to &ldquo;WavWiz &ndash; Everywhere.&rdquo; Scenes, schedules and a Jukebox zone cover the rest.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section app-shot" id="app" aria-labelledby="app-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">Inside the app</p>
-          <h2 id="app-title">One window runs <span class="accent-t">every zone</span>.</h2>
-        </header>
-        <figure class="app-frame reveal">
-          <img src="assets/img/wavwiz-080-app-window.webp" srcset="assets/img/wavwiz-080-app-window-960.webp 960w, assets/img/wavwiz-080-app-window.webp 1600w, assets/img/wavwiz-080-app-window-2400.webp 2400w" sizes="(max-width: 1200px) calc(100vw - 36px), 1152px" width="1600" height="1000" decoding="async" alt="The WavWiz window in Midnight Neon: a Library of 266 artists with an A-Z rail on the left, a 10-band Studio faders EQ with a Rock / Metal smile curve and live meters, a 118-track Everywhere queue playing Amber Hall, and Devices with Everywhere (Studio, Living Room, Kitchen, Office TV) plus Bedroom, Basement, Patio, Jukebox and Unassigned Den.">
-          <figcaption>WavWiz in Midnight Neon: a full Library, Studio faders with a smile curve, a long Everywhere queue, and Devices with several zones.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ FEATURES (each feature once) ============ -->
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">Features</p>
-          <h2 id="features-title">What it <span class="accent-o">does</span></h2>
-        </header>
-        <ol class="feature-list">
-          <li class="card feature reveal">
-            <div class="feature-ico ico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-6 4 12 3-9 2 3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="feature-text"><h3>Devices stay in sync</h3><p>Every device plays the same stream against a shared clock. Each speaker has its own volume and a 0&ndash;1000&nbsp;ms delay you can set live. Calibrate speakers can measure WavWiz Players with a PC mic or phone; AirPlay and Cast are set by ear for now.</p></div>
-          </li>
-          <li class="card feature reveal">
-            <div class="feature-ico ico-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a10 10 0 0 1 14 0M8 12a6 6 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="2" fill="currentColor"/><path d="M12 18v3M8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-            <div class="feature-text"><h3>Your library and radio</h3><p>Local folders and NAS shares, internet radio, playlists, gapless albums and ReplayGain/R128 leveling. Missing tags and covers can be suggested from MusicBrainz (nothing is written until you approve it). Optional Subsonic or Navidrome libraries too.</p></div>
-          </li>
-          <li class="card feature reveal">
-            <div class="feature-ico ico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-            <div class="feature-text"><h3>Live sources</h3><p>From a WavWiz Player (Windows, Linux or a Raspberry Pi 4), stream that computer&rsquo;s own sound or its microphone to any zone.</p></div>
-          </li>
-          <li class="card feature reveal">
-            <div class="feature-ico ico-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 14v6l4-3-4-3Z" fill="currentColor"/></svg></div>
-            <div class="feature-text"><h3>One house, one queue</h3><p>Everyone can add songs from a phone. Save scenes, run schedules and alarms, or give guest requests a Jukebox zone.</p></div>
-          </li>
-          <li class="card feature feature-detail reveal">
-            <div class="feature-ico ico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></div>
-            <div class="feature-text">
-              <h3>CD ripper</h3>
-              <p>Rip an audio CD on the Windows server PC, from Library &rarr; CD ripper. Windows server only &mdash; not on phones, other browsers, Linux or Docker.</p>
-              <details class="prose-details feature-more">
-                <summary>More</summary>
-                <div class="prose-details-body">
-                  <ul class="feature-bullets">
-                    <li>Save as FLAC (the default), WAV, AAC, or MP3 (LAME).</li>
-                    <li>MusicBrainz and CD-Text fill in titles and cover art (Cover Art Archive) when you insert a disc; you can edit them before you rip.</li>
-                    <li>Files go into Artist/Album under your first library folder, or under ripped in the server data folder if you have not added a folder yet. Use Rescan folders if they do not show up in the library right away.</li>
-                  </ul>
-                </div>
-              </details>
-            </div>
-          </li>
-          <li class="card feature feature-detail reveal">
-            <div class="feature-ico ico-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 18h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-            <div class="feature-text">
-              <h3>Jukebox mode</h3>
-              <p>An admin starts a locked party screen from Playback &rarr; Start Jukebox. Guests scan a QR code and add songs from their phone &mdash; no app, no sign-in.</p>
-              <details class="prose-details feature-more">
-                <summary>More</summary>
-                <div class="prose-details-body">
-                  <p>Songs play on the speakers you pick for the Jukebox zone.</p>
-                  <ul class="feature-bullets">
-                    <li>Set the rules: allowed music, songs per guest (3 by default), vote to skip, and auto-fill when the queue runs dry.</li>
-                    <li>It plays only on the Jukebox zone&rsquo;s speakers, not automatically in every zone.</li>
-                    <li>Only the host PIN leaves the big screen. A PC or laptop connected to the TV is the reliable path.</li>
-                  </ul>
-                </div>
-              </details>
-            </div>
-          </li>
-          <li class="card feature reveal">
-            <div class="feature-ico ico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.2 15.8a5.4 5.4 0 0 1 0-7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 18.6a9.3 9.3 0 0 1 0-13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
-            <div class="feature-text"><h3>AirPlay in</h3><p>iPhone, iPad and Mac can AirPlay to a zone or to &ldquo;WavWiz &ndash; Everywhere&rdquo; on a Windows or Linux server (Linux receive is tested on a Raspberry Pi 4). Playing out to streamers and receivers with AirPlay, Cast or DLNA is covered in <a href="#devices">Works with what you own</a>.</p></div>
-          </li>
-          <li class="card feature reveal">
-            <div class="feature-ico ico-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="7" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="15" y="4" width="6.5" height="16" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="18.25" cy="14.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
-            <div class="feature-text"><h3>Spotify Connect, optional</h3><p>Off by default. Needs your own Spotify Premium account. Unofficial.</p></div>
-          </li>
-          <li class="card feature reveal">
-            <div class="feature-ico ico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M8 20V4M12 20v-7M16 20V7M20 20v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-            <div class="feature-text"><h3>Visualizers and themes</h3><p>Eight visualizers for a big screen, and ten themes or your own colors. See <a href="#visualizers">EQ &amp; visualizers</a>.</p></div>
-          </li>
-          <li class="card feature reveal">
-            <div class="feature-ico ico-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-            <div class="feature-text"><h3>Private</h3><p>No cloud account, no analytics, no telemetry, and WavWiz doesn&rsquo;t open ports to the internet. Optional internet features (radio, covers, Spotify Connect) can be switched off. For access away from home, use your own Tailscale.</p></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-
-    <!-- ============ WHAT'S NEW ============ -->
-    <section class="section section-alt" id="new" aria-labelledby="new-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">What&rsquo;s new in v<span data-ver>0.8.3</span> &middot; <span data-reldate>Dec 8, 2026</span></p>
-          <h2 id="new-title">Library Home, star ratings, <span class="accent-t">and better playlists.</span></h2>
-        </header>
-        <ul class="more-grid grid-3 reveal" aria-label="What's new in 0.8.3">
-          <li><b>Library Home, Album and Artist pages</b>Library Home is a new first tab and the Library&rsquo;s default page, with shelves such as Jump back in, Recently added, Rediscover and Your smart playlists, plus three more: On repeat, Top rated, and Haven&rsquo;t heard in a while. New Album and Artist pages, with &ldquo;More by this artist&rdquo; under an album&rsquo;s songs.</li>
-          <li><b>Star ratings, play stats, and a tag &amp; art editor</b>Rate songs 0 to 5 stars. The server keeps a lifetime play count, last played date and skip count for every local song. A Hi-res chip on Local shows only hi-res lossless albums. The tag &amp; art editor edits tags and cover art for a song, an album or several songs, with Undo last edit.</li>
-          <li><b>Playlists</b>Import M3U, M3U8, PLS, XSPF or CSV playlists with a match report, and export any playlist as M3U8 or CSV. Playlists show as tiles, and smart playlists are a header chip. Add to playlist is faster, with New playlist at the top and your recent playlists first, and you can pick several songs at once. Multi-select on a real iPhone is not yet verified.</li>
-          <li><b>Start station, search, and radio</b>Start station and Similar music now put genre first. One search box finds songs, albums, artists, playlists and radio stations at once. Radio search also looks up the station directory, with Play and Save on each result.</li>
-          <li><b>Library health</b>Finds duplicate songs, songs missing an artist, title or album, albums without a cover, and files WavWiz could not read. WavWiz never deletes or moves your files.</li>
-          <li><b>Layout fixes</b>Layout fixes on Radio, Playlists and Speaker settings, and a bigger album cover on a TV.</li>
-        </ul>
-        <p class="new-more reveal">Also in this release, which covers 0.8.2 (never published on its own) and 0.8.3 together: smarter smart playlists with any number of rules; bigger album tiles; artwork polish; Radio and Playlists headers that match Local; shelves that scroll sideways with the mouse wheel on a PC; sliders that glow on hover; and fixes for Announce and bit-perfect.</p>
-        <div class="np-gallery reveal" aria-label="WavWiz in the app">
-          <figure><img src="assets/img/wavwiz-080-library.webp" srcset="assets/img/wavwiz-080-library-960.webp 960w, assets/img/wavwiz-080-library.webp 1600w" sizes="(max-width: 700px) calc(100vw - 36px), 400px" width="1600" height="1000" loading="lazy" decoding="async" alt="WavWiz expanded Library in Midnight Neon: a grid of artist tiles with round abstract avatars, album and song counts, an A-Z rail, 266 artists, and a 118-track Everywhere queue with compact Now Playing below it."><figcaption>Expanded Library with a full queue</figcaption></figure>
-          <figure><img src="assets/img/wavwiz-080-devices.webp" srcset="assets/img/wavwiz-080-devices-960.webp 960w, assets/img/wavwiz-080-devices.webp 1600w" sizes="(max-width: 700px) calc(100vw - 36px), 400px" width="1600" height="1500" loading="lazy" decoding="async" alt="WavWiz expanded Devices: Scenes and Schedules, the Everywhere zone with Studio, Living Room, Kitchen and Office TV, and the zone tree with Bedroom, Basement Pi, Patio Phone, Jukebox, and Unassigned speakers Den and Guest Room."><figcaption>Expanded Devices</figcaption></figure>
-          <figure><img src="assets/img/wavwiz-080-mini.webp" width="840" height="320" loading="lazy" decoding="async" alt="The WavWiz mini player: abstract cover art, Amber Hall by Cedar Frequency from Amber Rooms on Everywhere, LED seek bar, volume and soft transport buttons."><figcaption>Mini player</figcaption></figure>
-        </div>
-        <p class="new-more reveal">Earlier releases, including the new visualizers and stereo pair in 0.8.1, the Linux and Pi 4 Player and DLNA speakers in 0.8.0, and Direct mode and the clearer first run in 0.7.3, are in the <a href="https://github.com/vdubbin74/WavWiz/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> and on the <a href="https://github.com/vdubbin74/WavWiz/releases" target="_blank" rel="noopener">releases page</a>.</p>
-        <p class="new-more reveal">AirPlay 2 output is in testing in this beta and off by default, and Google Cast output is still in testing. The Linux arm64 server and Player are tested on a Raspberry Pi 4 (4 GB); Pi 3 and Pi 5 are not verified. See the <a href="https://github.com/vdubbin74/WavWiz/releases/tag/v0.8.3" target="_blank" rel="noopener">0.8.3 release notes</a> and the <a href="https://github.com/vdubbin74/WavWiz/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> for every fix.</p>
-      </div>
-    </section>
-
-    <!-- ============ VISUALIZER SHOWCASE ============ -->
-    <section class="section section-alt" id="visualizers" aria-labelledby="viz-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">EQ &amp; visualizers</p>
-          <h2 id="viz-title">Watch it or <span class="accent-t">tune it</span>.</h2>
-          <p class="section-lead">Flip the center screen between a live EQ you can drag and a visualizer that moves to the beat.</p>
-        </header>
-        <div class="eqviz-grid">
-          <figure class="card eqviz-tile reveal">
-            <img src="assets/img/wavwiz-070-viz-vu-meters.webp" width="1200" height="996" loading="lazy" decoding="async" alt="The WavWiz VU meters visualizer mid-song in Midnight Neon: two glowing analog VU needles above a long LED level bar lit orange and teal.">
-            <figcaption><span class="eqviz-kind eqviz-visualizer">Visualizer</span>VU meters</figcaption>
-          </figure>
-          <figure class="card eqviz-tile reveal">
-            <img src="assets/img/wavwiz-080-eq-studio-faders.webp" width="1200" height="996" loading="lazy" decoding="async" alt="The WavWiz 10-band graphic EQ in the Studio faders style for the Studio speaker: a smile curve with caps at +3, +2, +1, -1, -2, 0, +2, +3, +3 and +2 dB, an orange response line, and live green and yellow level meters.">
-            <figcaption><span class="eqviz-kind eqviz-eq">EQ</span>Studio faders</figcaption>
-          </figure>
-        </div>
-        <p class="eqviz-note reveal">The window, Library, Devices, EQ, mini player and phone shots are fresh 0.8.0 captures in Midnight Neon, playing generated music. The EQ shows a smile curve with live level meters behind every fader. The VU meters shot is still from 0.7.0 &mdash; the 0.8.0 visualizer turned itself off as too slow on the capture machine.</p>
-      </div>
-    </section>
-
-    <!-- ============ ROADMAP ============ -->
-    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">Roadmap</p>
-          <h2 id="roadmap-title">Where WavWiz is <span class="accent-t">headed</span>.</h2>
-          <p class="section-lead">The goal: every speaker, old or new, in one synced mesh. Linux Player and DLNA output shipped in 0.8.0, along with the acoustic tools; bit-perfect still needs verification on real DACs. Everything below that isn&rsquo;t marked shipped is planned, not available yet, and there are no dates.</p>
-        </header>
-        <p class="new-more reveal"><b>Out now in 0.8.3:</b> Library Home with shelves, new Album and Artist pages, star ratings (0-5) and play stats, playlist import with a match report and playlist export, smarter smart playlists, Start station, one search box for everything, Library health, and a tag &amp; art editor. This release covers 0.8.2 and 0.8.3 together. See <a href="#new">What&rsquo;s new</a>. AirPlay 2 output is in testing, Google Cast is still in testing, and Pi 3 and Pi 5 are not verified.</p>
-        <div class="spot-grid">
-          <article class="card spot reveal" aria-labelledby="rm-073">
-            <p class="spot-tag">Shipped &middot; 0.7.3</p>
-            <h3 id="rm-073">Auto pre-gain, Direct, and a clearer first run</h3>
-            <p>Cleaner playback so boosts don&rsquo;t cost you as much volume, a Direct switch, a first-run network check, and simpler phone HTTPS. See <a href="#new">What&rsquo;s new</a>.</p>
-            <ul class="spot-list">
-              <li><b>Auto pre-gain:</b> Bass/Treble and boost EQs no longer make the music much quieter; Loudness really adds bass and treble.</li>
-              <li><b>Direct (no processing):</b> turns off WavWiz&rsquo;s own processing on a speaker; volume, max volume and delay still work. Bit-perfect arrived in 0.8.0; it is not yet verified on real DACs.</li>
-              <li><b>First run and phones:</b> Check your network comes first (Windows). For new setups, phone HTTPS turns on automatically when the server has a home-network address, and the PC lists which phones are secure.</li>
-            </ul>
-          </article>
-          <article class="card spot reveal" aria-labelledby="rm-080">
-            <p class="spot-tag">Shipped &middot; 0.8.0</p>
-            <h3 id="rm-080">Linux Player, DLNA, and acoustic tools</h3>
-            <p>An official Linux Player, DLNA renderer output, and the acoustic tools that were queued for this release. See <a href="#new">What&rsquo;s new</a>.</p>
-            <ul class="spot-list">
-              <li><b>Linux Player:</b> official app (x64 and arm64) that pairs with a WavWiz server and shows up as a speaker, like the Windows Player. Tested on a Raspberry Pi 4 (4 GB). Pi 3 and Pi 5 are not verified.</li>
-              <li><b>Linux server:</b> tarball and <code>.deb</code> packages, plus AirPlay 1 receive and Spotify Connect on Linux, also tested on a Raspberry Pi 4.</li>
-              <li><b>DLNA / UPnP renderer output:</b> speakers can join a zone, show amber Standby when reachable, wake when playing, and park without knocking LG, Samsung or Sony TVs (as examples) out of DLNA. Results can vary by device.</li>
-              <li><b>Parametric EQ:</b> exact frequency, gain and Q per band, with REW (Room EQ Wizard) filter import.</li>
-              <li><b>Per-speaker room correction:</b> use a microphone to correct each speaker for the room.</li>
-              <li><b>Convolution / FIR:</b> load professional room-correction filter files.</li>
-              <li><b>Equal-loudness:</b> standards-based equal-loudness curves for Loudness.</li>
-              <li><b>True bit-perfect playback:</b> native sample rate with exclusive output. Shipped, but not yet verified on real DACs.</li>
-            </ul>
-          </article>
-          <article class="card spot reveal" aria-labelledby="rm-060">
-            <p class="spot-tag">Shipped &middot; 0.6.0</p>
-            <h3 id="rm-060">Linux &amp; Docker</h3>
-            <p>Run the WavWiz server on a Linux box or in Docker, not just a Windows PC. As of 0.8.0, the Linux arm64 packages and official Linux Player are tested on a Raspberry Pi 4 (4 GB); Pi 3 and Pi 5 are not verified. Docker is a server only &mdash; pair a Windows or Linux Player for speakers. The current Hub tags are <code>0.8.3</code> and <code>latest</code> (linux/amd64 and linux/arm64). See the <a href="https://github.com/vdubbin74/WavWiz/blob/main/docs/DOCKER.md" target="_blank" rel="noopener">Docker guide</a>.</p>
-            <ul class="spot-list">
-              <li><b>Linux and Docker:</b> official server image on <a href="https://hub.docker.com/r/vdubbin74/wavwiz-server">Docker Hub</a> (<code>vdubbin74/wavwiz-server:0.8.3</code> and <code>:latest</code>, linux/amd64 and linux/arm64). The Linux packages are the ones tested on a Raspberry Pi 4.</li>
-              <li><b>Remote libraries and Home Assistant:</b> Subsonic or Navidrome, and Home Assistant control with a secure token.</li>
-            </ul>
-          </article>
-          <article class="card spot reveal" aria-labelledby="rm-070">
-            <p class="spot-tag">Shipped &middot; 0.7.0</p>
-            <h3 id="rm-070">Google Cast &amp; ARM64</h3>
-            <p>Streamers and receivers with Google Cast can join a zone (still in testing). The server also builds for 64-bit ARM and can play through the host&rsquo;s own jack, HDMI or USB DAC. As of 0.8.0, the Linux arm64 server and Player are tested on a Raspberry Pi 4 (4 GB); Pi 3 and Pi 5 are not verified.</p>
-          </article>
-          <article class="card spot reveal" aria-labelledby="rm-next">
-            <p class="spot-tag">Also planned</p>
-            <h3 id="rm-next">Calibration, more Pi boards, and a DIY guide</h3>
-            <p>Filling the gaps that are still open. Still planned; not tied to a version yet.</p>
-            <ul class="spot-list">
-              <li><b>Calibration for AirPlay and Cast speakers:</b> let Calibrate speakers measure them too, not just set by ear.</li>
-              <li><b>More Raspberry Pi boards:</b> the ARM64 server and Player are tested on a Raspberry Pi 4 (4 GB); Pi 3, Pi 5 and other boards are not verified yet.</li>
-              <li><b>Pi and DAC DIY guide:</b> a guide to revive an old amp with a Raspberry Pi and a DAC.</li>
-            </ul>
-          </article>
-          <article class="card spot reveal" aria-labelledby="rm-089">
-            <p class="spot-tag spot-tag-t">Later (planned)</p>
-            <h3 id="rm-089">Visualizers, Jukebox &amp; polish</h3>
-            <ul class="spot-list">
-              <li><b>Visualizers:</b> more depth for the light show on your TV.</li>
-              <li><b>Jukebox:</b> a better way for everyone in the house to queue songs.</li>
-              <li><b>Cleanup:</b> smoothing rough edges across the app on the way to 1.0.</li>
-            </ul>
-          </article>
-          <article class="card spot reveal" aria-labelledby="rm-100">
-            <p class="spot-tag spot-tag-t">Goal &middot; 1.0.0</p>
-            <h3 id="rm-100">Stable release</h3>
-            <ul class="spot-list">
-              <li><b>Final polish:</b> WavWiz drops the beta label.</li>
-              <li><b>Signed installers:</b> code-signed Windows installers, so Windows stops warning you about an unknown publisher.</li>
-            </ul>
-          </article>
-        </div>
-        <p class="new-more reveal">Plans can change; features ship when they're ready.</p>
-      </div>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
-      <div class="container container-narrow">
-        <header class="section-head reveal">
-          <p class="eyebrow">FAQ</p>
-          <h2 id="faq-title">Questions, answered.</h2>
-        </header>
-        <div class="faq">
-          <details class="card reveal">
-            <summary>Is WavWiz really free?</summary>
-            <p>Yes. WavWiz is free and open source under the MIT license. There's nothing to buy, no subscription and no account to create.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Can my phone be a speaker? Can it play to a Bluetooth speaker?</summary>
-            <p>Yes. Open the WavWiz page in your phone&rsquo;s browser on your home Wi-Fi and tap <em>Play music here</em>. No app to install. If the phone is paired with a Bluetooth speaker, the music comes out there. Bluetooth adds lag, so give that phone a delay. On iPhone, tap the page once to start the sound and keep it open. See <a href="#devices">Works with what you own</a>.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Can I put WavWiz on my home screen like an app?</summary>
-            <p>Yes. First open the WavWiz page from your server on your phone or tablet. <b>iPhone or iPad (Safari):</b> tap <em>Share</em>, then <em>Add to Home Screen</em>, then <em>Add</em>. <b>Android (Chrome):</b> tap the three-dot menu, then <em>Add to Home screen</em> or <em>Install app</em>. You get a WavWiz shortcut that opens straight to your house, so you don't have to remember the address.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Can I use old PCs or laptops as speakers?</summary>
-            <p>Yes. Any Windows 10 or 11 PC can run WavWiz Player and play through whatever output Windows can use. A Linux PC or a Raspberry Pi 4 can run the official Linux Player. A Mac, Chromebook or older laptop can join in a browser. See <a href="#devices">Works with what you own</a>.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Does it keep devices in sync?</summary>
-            <p>Every device plays the same stream against a shared clock. Bluetooth speakers and TVs add lag, so each device gets its own delay (0 to 1000 ms). Set it by ear, or let <em>Calibrate speakers</em> measure a WavWiz Player with a PC mic or phone. AirPlay and Cast can&rsquo;t be auto-calibrated yet. No sync measurements have been published yet.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Do I need special hardware?</summary>
-            <p>No. You need one always-on Windows PC (or an optional Linux or Docker server) and the speakers you already have. See <a href="#devices">Works with what you own</a>.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Does it work with Bluetooth, HDMI and receivers?</summary>
-            <p>Yes. The Windows Player can play to HDMI, optical, USB, Bluetooth and any other Windows output, including an AV receiver on HDMI. A browser player uses the device&rsquo;s current system output &mdash; a built-in speaker, a paired Bluetooth speaker, or HDMI, analog or optical on a Mac, Chromebook or PC, depending on the model. WavWiz does not pick that output in the browser. For streamers, AirPlay, Cast, DLNA and what is planned, see <a href="#devices">Works with what you own</a>.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Can guests add songs?</summary>
-            <p>Yes. Anyone on your network can add songs from their own phone. For parties, an admin starts Jukebox mode from <em>Playback &rarr; Start Jukebox&hellip;</em> It puts a QR code on a locked big screen. Guests scan it and add songs with no app and no sign-in, within your rules: allowed music, songs per guest, vote to skip and more. Songs play on the speakers you pick for the Jukebox zone, not automatically on every zone. The Jukebox screen runs in a web browser on a PC, laptop or tablet. A PC or laptop connected to the TV is the reliable path.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Can WavWiz rip CDs?</summary>
-            <p>Yes, on the Windows server PC. Open <em>Library &rarr; CD ripper</em>. It is not offered on a phone, another browser, Linux or Docker. When you insert a disc, MusicBrainz and CD-Text fill in artist, album, year, track titles and cover art (covers come from the Cover Art Archive); you can edit them before you start. Rip to FLAC (the default), WAV, AAC or MP3. Files go into an Artist/Album folder under your first library folder, or under <code>ripped</code> in the server data folder if you have not added a library folder yet. Use <em>Rescan folders</em> if they do not show up in the library right away.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Can I cap the volume in a kid's room?</summary>
-            <p>Yes. As an admin, set a max-volume lock on any device. Nothing can raise that device past the cap, and turning it down always works.</p>
-          </details>
-          <details class="card reveal">
-            <summary>What do I need to run it?</summary>
-            <p>The server needs a 64-bit Windows 10 (October 2018 Update or newer) or Windows 11 PC that stays on, and everything else comes in the installer. You can also run the optional Linux server packages (x64 and arm64) or Docker (<code>vdubbin74/wavwiz-server:0.8.3</code> or <code>:latest</code>; linux/amd64 and linux/arm64). The Linux arm64 server and official Linux Player are tested on a Raspberry Pi 4 (4 GB); Pi 3 and Pi 5 are not verified. Speakers need WavWiz Player on Windows or Linux, or any modern browser on the same home network.</p>
-          </details>
-          <details class="card reveal">
-            <summary>What doesn't work yet?</summary>
-            <p>WavWiz is a public beta. AirPlay 2 output is in testing and off by default. Google Cast output is still in testing. Calibrate speakers can&rsquo;t measure AirPlay or Cast yet; set those delays by ear. The official Linux Player and Linux arm64 server are tested on a Raspberry Pi 4 (4 GB); Pi 3 and Pi 5 are not verified. HomePod and Apple TV are not supported. DLNA / UPnP renderer output is available; results can vary by device. Bit-perfect playback is not yet verified on real DACs. A PC or laptop connected to a TV is the reliable path for the on-screen UI. On iPhone, tap the page once to start the sound. See the <a href="#roadmap">roadmap</a> and <a href="#devices">Works with what you own</a>.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Why does Windows SmartScreen warn me when I install WavWiz?</summary>
-            <p>The installer isn't code-signed yet, so SmartScreen doesn't recognize it. If you downloaded it from the official <a href="https://github.com/vdubbin74/WavWiz/releases/latest" target="_blank" rel="noopener">WavWiz releases page on GitHub</a>, click <em>More info</em>, then <em>Run anyway</em>. To double-check the file, compare its SHA-256 checksum with the one on the release page.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Who makes WavWiz, and was it built with AI?</summary>
-            <p>WavWiz is a hobby project by vdubbin74, who builds his own speakers and keeps an always-on Windows PC at home. He came up with WavWiz, set the spec, makes the design decisions and tests the builds at home. AI coding agents wrote the code, and AI helped write the docs and this site. The source is on <a href="https://github.com/vdubbin74/WavWiz" target="_blank" rel="noopener">GitHub</a> under the MIT license.</p>
-          </details>
-          <details class="card reveal">
-            <summary>Where do I report bugs or ask questions?</summary>
-            <p>Report bugs on <a href="https://github.com/vdubbin74/WavWiz/issues" target="_blank" rel="noopener">GitHub Issues</a>. For questions, ideas and setup help, use <a href="https://github.com/vdubbin74/WavWiz/discussions" target="_blank" rel="noopener">WavWiz Discussions</a> on GitHub.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SUPPORT / DONATE ============ -->
-    <section class="section" id="support" aria-labelledby="support-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <h2 id="support-title">Support <span class="wm-wav">Wav</span><span class="wm-wiz">Wiz</span></h2>
-          <p class="section-lead">WavWiz is free. If it makes your house sound better, a tip helps keep it going.</p>
-        </header>
-
-        <div class="donate-grid">
-          <article class="card coin coin-ltc reveal" data-coin="LTC" id="donate-ltc">
-            <header class="coin-head"><span class="coin-logo" aria-hidden="true"><img src="assets/img/coins/ltc.svg" alt="" width="56" height="56" decoding="async"></span><div><h3>Litecoin</h3><p class="coin-tick">LTC</p></div></header>
-            <div class="qr" role="img" aria-label="Litecoin address QR code"></div>
-            <code class="coin-addr">ltc1qx4y3ncgjzgl6nydfwu3wzp7lwzmf2cysacr64d</code>
-            <button class="btn btn-ghost btn-copy" type="button">Copy address</button>
-          </article>
-          <article class="card coin coin-pep reveal" data-coin="PEP" id="donate-pep">
-            <header class="coin-head"><span class="coin-logo" aria-hidden="true"><img src="assets/img/coins/pep.svg" alt="" width="56" height="56" decoding="async"></span><div><h3>Pepecoin (PEP)</h3><p class="coin-tick">PEP</p></div></header>
-            <div class="qr" role="img" aria-label="Pepecoin address QR code"></div>
-            <code class="coin-addr">Pby4S9GQQhgEhJ5Sm7A6xLnTVcGuVnvfqQ</code>
-            <p class="coin-note">The Dogecoin-fork Pepecoin, not the Ethereum PEPE token.</p>
-            <button class="btn btn-ghost btn-copy" type="button">Copy address</button>
-          </article>
-        </div>
-        <p class="donate-note reveal"><strong>Double-check the address in your wallet before sending.</strong> Crypto transactions can't be reversed.</p>
-        <noscript><p class="donate-note">QR codes and copy buttons need JavaScript. You can still select and copy the addresses above.</p></noscript>
-        <p class="support-more reveal">Not into crypto? <a href="https://github.com/vdubbin74/WavWiz/issues" target="_blank" rel="noopener">A good bug report</a> helps just as much.</p>
-      </div>
-    </section>
-
-    <!-- ============ DOWNLOAD & REQUIREMENTS (closing block) ============ -->
-    <section class="section section-alt get" id="download" aria-labelledby="download-title">
-      <div class="container container-narrow">
-        <header class="section-head reveal">
-          <h2 id="download-title">Get <span class="wm-wav">Wav</span><span class="wm-wiz">Wiz</span></h2>
-        </header>
-        <div class="get-ctas reveal">
-            <a class="btn btn-primary btn-lg" href="https://github.com/vdubbin74/WavWiz/releases/latest" target="_blank" rel="noopener">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 4.3 10 3.2v7.7H2V4.3Zm9-1.2L22 1.5v9.4H11V3.1ZM2 12h8v7.8l-8-1.1V12Zm9 0h11v10.5l-11-1.6V12Z"/></svg>
-              Download for Windows
-            </a>
-          <p class="hero-links"><span class="hero-fact">v<span data-ver>0.8.3</span> Beta</span><span aria-hidden="true">·</span><span>Released <span data-reldate>Dec 8, 2026</span></span><span aria-hidden="true">·</span><a href="https://github.com/vdubbin74/WavWiz/releases/tag/v0.8.3" target="_blank" rel="noopener">Release notes</a><span aria-hidden="true">·</span><a href="https://github.com/vdubbin74/WavWiz" target="_blank" rel="noopener">Source on GitHub</a></p>
-          <div class="get-files">
-          <p>Windows installer: <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/WavWiz-Setup-0.8.3.exe">WavWiz-Setup-0.8.3.exe</a> (108,001,893 bytes).<br>SHA-256: <code class="sha">339B772E82BF5960F629FFC9E2122EA57F1581C75E4C59CE370180C99E98AA2E</code></p>
-          <p>Linux server, x64 and arm64 (tarball or <code>.deb</code>):<br>
-            <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/wavwiz-server-0.8.3-linux-x64.tar.gz">wavwiz-server-0.8.3-linux-x64.tar.gz</a> (63,947,558 bytes)<br>
-            <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/wavwiz-server-0.8.3-linux-arm64.tar.gz">wavwiz-server-0.8.3-linux-arm64.tar.gz</a> (61,058,994 bytes)<br>
-            <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/wavwiz-server_0.8.3_amd64.deb">wavwiz-server_0.8.3_amd64.deb</a> (46,990,028 bytes)<br>
-            <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/wavwiz-server_0.8.3_arm64.deb">wavwiz-server_0.8.3_arm64.deb</a> (42,947,132 bytes)<br>
-            Arm64 builds are tested on a Raspberry Pi 4 (4 GB). Pi 3 and Pi 5 are not verified.</p>
-          <p>Linux Player (pairs with a server as a speaker), x64 and arm64:<br>
-            <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/wavwiz-player-0.8.3-linux-x64.tar.gz">wavwiz-player-0.8.3-linux-x64.tar.gz</a> (35,887,909 bytes)<br>
-            <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/wavwiz-player-0.8.3-linux-arm64.tar.gz">wavwiz-player-0.8.3-linux-arm64.tar.gz</a> (33,750,496 bytes)<br>
-            <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/wavwiz-player_0.8.3_amd64.deb">wavwiz-player_0.8.3_amd64.deb</a> (26,339,700 bytes)<br>
-            <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/wavwiz-player_0.8.3_arm64.deb">wavwiz-player_0.8.3_arm64.deb</a> (23,157,752 bytes)<br>
-            Tested on a Raspberry Pi 4 (4 GB).</p>
-          <p>Docker: <code>docker pull vdubbin74/wavwiz-server:0.8.3</code> or <code>:latest</code>.<br>
-            Compose: <code>image: docker.io/vdubbin74/wavwiz-server:0.8.3</code>.<br>
-            Multi-arch index digest <code class="sha">sha256:03418f8ca4ef194199b22dd24d975ea446594708235473a7c71be0474a2d92a7</code> (linux/amd64 and linux/arm64).<br>
-            See the <a href="https://github.com/vdubbin74/WavWiz/blob/main/docs/DOCKER.md" target="_blank" rel="noopener">Docker guide</a>. Checksums for the Windows and Linux files: <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.8.3/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
-          </div>
-        </div>
-        <ul class="card get-req reveal">
-          <li><b>Server PC:</b> 64-bit Windows 10 (October 2018 Update or newer) or Windows 11, on a PC that stays on. Admin rights to install. Everything else comes in the installer.</li>
-          <li><b>Players:</b> Windows PCs with WavWiz Player, Linux PCs or a Raspberry Pi 4 with the official Linux Player, or any modern browser on a PC, Mac, phone or tablet. The Windows Player window uses Microsoft Edge WebView2 (included with Windows 11 and current Windows 10). Without it, the player opens in your browser.</li>
-          <li><b>Network:</b> the same home network as the server, set to Private in Windows.</li>
-          <li><b>Linux server (optional):</b> 64-bit Intel/AMD, or 64-bit ARM such as a Raspberry Pi 4 on 64-bit Raspberry Pi OS (tested on a Raspberry Pi 4 with 4 GB). Pi 3 and Pi 5 are not verified. See the <a href="https://github.com/vdubbin74/WavWiz/blob/main/docs/RASPBERRY-PI.md" target="_blank" rel="noopener">Raspberry Pi guide</a>.</li>
-          <li><b>AirPlay:</b> iPhone, iPad or Mac on the same Wi-Fi, to a Windows or Linux server (Linux receive tested on a Raspberry Pi 4). <b>Spotify Connect:</b> your own Spotify Premium account.</li>
-        </ul>
-        <p class="get-note reveal">Public beta. The installer isn't code-signed yet, so Windows SmartScreen will warn. Check the SHA-256 on the release page.</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a class="wordmark" href="#top" aria-label="WavWiz home" style="display:inline-flex;align-items:center;white-space:nowrap"><img class="wm-emblem" src="assets/img/wavwiz-emblem-site.svg" alt="" width="36" height="36" decoding="async"><span class="wm-wav">Wav</span><span class="wm-wiz">Wiz</span></a>
-        <p>One mesh for every speaker you own. Free, open-source, and local.</p>
-        <p class="small">Uses FFmpeg, shairplay and librespot. AirPlay, Spotify, Navidrome and Home Assistant are trademarks of their owners; WavWiz is not affiliated.</p>
-              </div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="https://github.com/vdubbin74/WavWiz" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://discord.gg/DY9f3SrZ6" target="_blank" rel="noopener">Discord</a>
-        <a href="https://github.com/vdubbin74/WavWiz/releases/latest" target="_blank" rel="noopener">Release notes</a>
-        <a href="https://github.com/vdubbin74/WavWiz/issues" target="_blank" rel="noopener">Report a bug</a>
-        <a href="https://github.com/vdubbin74/WavWiz/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
-        <a href="#privacy">Privacy</a>
-        <a href="https://github.com/vdubbin74/WavWiz/blob/main/docs/THIRD-PARTY.md" target="_blank" rel="noopener">Credits &amp; licenses</a>
-      </nav>
+<section class="section" id="scenes" aria-labelledby="scenes-title"><div class="container">
+  <div class="split rev">
+    <div class="split-shots">
+      <figure class="shot"><img src="assets/shots/desktop-scenes.png" alt="WavWiz Scenes and schedules on a PC: scenes on the left, alarms and schedules in the middle, and the sleep timer on the right."></figure>
+      <div class="phone-shot"><img src="assets/shots/phone-scenes.png" alt="WavWiz Scenes and schedules on an iPhone."></div>
     </div>
-    <div class="container footer-privacy" id="privacy">
-      <p><strong>Privacy:</strong> this site has no analytics, no trackers and no cookies. Fonts and scripts are served from this site. The only outside request is an anonymous check of GitHub&rsquo;s public API for the latest WavWiz release, to show the &ldquo;New&rdquo; note. Hosted on GitHub Pages, which may keep standard server logs.</p>
-      <p class="trademark">AirPlay is a trademark of Apple Inc. Spotify is a trademark of Spotify AB. Google Cast is a trademark of Google LLC. WiiM and Sonos are trademarks of their owners. The Pepecoin theme uses Pepecoin brand colors. WavWiz is not affiliated with Apple, Spotify, Google, WiiM, Sonos or Pepecoin. Coin logos belong to their projects.</p>
-      <p class="trademark">Music and cover art in the screenshots were generated for these previews &mdash; original instrumental tracks and abstract covers, not commercial recordings. The VU meters visualizer shot is from 0.7.0.</p>
-      <p class="copyright">© 2026 vdubbin74. Released under the MIT License. Security reports: <a href="mailto:vdubbin74@proton.me">vdubbin74@proton.me</a>.</p>
+    <div>
+      <header class="section-head">
+        <p class="eyebrow">Scenes &amp; schedules</p>
+        <h2 id="scenes-title">Set it once, <span class="accent-t">let it run</span>.</h2>
+        <p class="section-lead">A scene saves which devices are on and their volumes. Run it by hand, or let an alarm or schedule run it.</p>
+      </header>
+      <div class="stack">
+        <article class="card"><h3>Scenes</h3><p>Save the current setup, or build a scene. Built-in Everywhere and All off scenes are ready to use.</p></article>
+        <article class="card"><h3>Alarms and schedules</h3><p>Alarms and schedules run scenes, so devices and volumes are set in one place. Alarms can fade in music.</p></article>
+        <article class="card"><h3>Sleep timer</h3><p>Pick how long to play before stopping, or stop after this song.</p></article>
+      </div>
     </div>
-  </footer>
+  </div>
+</div></section>
 
-  <script src="assets/vendor/qrcode.js"></script>
-  <script src="script.js?v=083"></script>
-</body>
-</html>
+<section class="section alt" id="library" aria-labelledby="library-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">Library</p>
+    <h2 id="library-title">Your music, <span class="accent-o">easy to browse</span>.</h2>
+    <p class="section-lead center-lead">If you add a library, the A-Z rail and one search box help you find things quickly.</p>
+  </header>
+  <figure class="shot framed"><img src="assets/shots/desktop-library.png" alt="WavWiz Library on a PC: album tiles with generated cover art, the A-Z rail, and tabs for Music, Playlists, Radio and Inputs."></figure>
+  <div class="cards cards-3 lib">
+    <article class="card"><h3>Home suggestions</h3><p>Jump back in, Recently added and Favorites shelves on the Home screen.</p></article>
+    <article class="card"><h3>Playlists</h3><p>Import a playlist from a file, export playlists, and make smart playlists. A queue can be saved as a playlist.</p></article>
+    <article class="card"><h3>Library tools</h3><p>Tidy up, Tag &amp; cover fix, and Library health help keep your collection in order.</p></article>
+  </div>
+</div></section>
+
+<section class="section" id="jukebox" aria-labelledby="jukebox-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">Jukebox</p>
+    <h2 id="jukebox-title">Guests pick the <span class="accent-t">next song</span>.</h2>
+    <p class="section-lead center-lead">Guests scan a QR code to add songs from their own phones, with no app and no sign-in. The big screen has Modern and Retro CD looks, and you set the guest rules, such as songs per guest and vote to skip.</p>
+  </header>
+  <div class="np-two">
+    <figure class="shot framed"><img src="assets/shots/desktop-jukebox-modern-live.png" alt="WavWiz Jukebox live big screen in the Modern look: now playing, up next, and the Add music QR code."><figcaption>Live Jukebox on the Modern big screen</figcaption></figure>
+    <figure class="shot framed"><img src="assets/shots/desktop-jukebox-controls.png" alt="WavWiz Jukebox controls on a PC: screen preview, look, guest rules, and background and cards."><figcaption>Jukebox controls</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="section alt" id="features" aria-labelledby="features-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">Features</p>
+    <h2 id="features-title">More <span class="accent-o">controls</span></h2>
+  </header>
+  <div class="cards cards-3 feats">
+    <article class="card"><h3>Volume Lock</h3><p>Lock a device's or a queue's volume so nobody turns it up past the limit. Turning it down still works.</p></article>
+    <article class="card"><h3>Push-to-talk</h3><p>Hold to talk from a zone on the Devices screen to make an announcement.</p></article>
+    <article class="card"><h3>Settings search</h3><p>Settings is grouped into sections, including Devices &amp; zones, and has a search box.</p></article>
+    <article class="card"><h3>Looks</h3><p>Ten themes or your own colors, glass effects, and a display size setting.</p></article>
+    <article class="card"><h3>Phone on the Home Screen</h3><p>Add WavWiz to your iPhone Home Screen and control every queue from there.</p></article>
+    <article class="card"><h3>Private</h3><p>No cloud account, no analytics and no telemetry. For access away from home, use your own Tailscale.</p></article>
+  </div>
+</div></section>
+
+<section class="section" id="new" aria-labelledby="new-title"><div class="container">
+  <div class="badge-row left"><span class="badge "><span class="bv-new">New</span><b>v<span data-ver>0.9.2</span> Beta</b><span class="bv-sep">·</span><span class="bv-date">Released <span data-reldate>Dec 26, 2026</span></span></span></div>
+  <header class="section-head">
+    <p class="eyebrow">What's new</p>
+    <h2 id="new-title">A redesigned <span class="accent-o">WavWiz</span>.</h2>
+  </header>
+  <div class="cards cards-3">
+    <article class="card"><h3>New desktop and iPhone layout</h3><p>A complete redesign, with queues kept separate from zones.</p></article>
+    <article class="card"><h3>Upgrade from 0.8.4</h3><p>Setup upgrades in place and keeps a safety copy. Your library, settings, devices and queues come over, and each old zone that had devices becomes its own queue.</p></article>
+    <article class="card"><h3>Redesigned controls</h3><p>Devices, scenes, alarms, schedules and the sleep timer have a new design.</p></article>
+    <article class="card"><h3>Library updates</h3><p>The A-Z rail, playlist import and export, and recent radio stations on Home.</p></article>
+    <article class="card"><h3>AirPlay and reconnects</h3><p>AirPlay starts on the queue the devices are already on, and device reconnects are fixed.</p></article>
+    <article class="card"><h3>Phone fixes</h3><p>Fixes for the lock screen, the PIN screen on short windows, and slide-up menus that close with a swipe.</p></article>
+  </div>
+</div></section>
+
+<section class="section alt" id="roadmap" aria-labelledby="roadmap-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">Roadmap</p>
+    <h2 id="roadmap-title">Where WavWiz is <span class="accent-o">headed</span>.</h2>
+  </header>
+  <ol class="road">
+    <li><span class="road-tag">Beta · released</span><h3>WavWiz beta</h3><span class="badge "><span class="bv-new">New</span><b>v<span data-ver>0.9.2</span> Beta</b><span class="bv-sep">·</span><span class="bv-date">Released <span data-reldate>Dec 26, 2026</span></span></span><p>The redesigned app, in testing now. v0.9.2 Beta was released Dec 26, 2026.</p></li>
+    <li><span class="road-tag">Planned</span><h3>Testing and polish</h3><p>Finish testing the beta and smooth rough edges before the first stable release.</p></li>
+    <li><span class="road-tag goal">Goal</span><h3>Stable release</h3><p>A stable release for Windows, Linux AMD64, Raspberry Pi and Docker, with a code-signed Windows installer.</p></li>
+  </ol>
+  <p class="fine center">Plans can change; features ship when they're ready.</p>
+</div></section>
+
+<section class="section" id="faq" aria-labelledby="faq-title"><div class="container narrow">
+  <header class="section-head center">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-title">Questions, <span class="accent-o">answered</span>.</h2>
+  </header>
+  <div class="faq">
+    <details open><summary>Can my phone be a device?</summary><p>Yes. Open WavWiz in your phone's browser and switch This phone to Plays audio. You can also keep the phone as a remote only.</p></details>
+    <details><summary>Can I put it on my Home Screen like an app?</summary><p>Yes. On iPhone or iPad in Safari, tap Share, then Add to Home Screen. On Android in Chrome, use the menu and choose Add to Home screen or Install app.</p></details>
+    <details><summary>Does Spotify Connect work?</summary><p>Spotify Connect is optional and needs a Spotify Premium subscription.</p></details>
+    <details><summary>What do I need to run it?</summary><p>A Windows PC, a Linux AMD64 PC, a Raspberry Pi, or Docker, on your home network, plus the devices you want to play on. <a href="#guides">Install guides</a> are in the Download section.</p></details>
+  </div>
+</div></section>
+
+<section class="section" id="support" aria-labelledby="support-title"><div class="container"><header class="section-head"><p class="eyebrow">Support</p><h2 id="support-title">Support <span class="wm-wav">Wav</span><span class="wm-wiz">Wiz</span></h2><p class="section-lead">WavWiz is free. If it makes your house sound better, a tip helps keep it going.</p></header><div class="coins"><article class="coin"><div class="coin-head"><img src="assets/img/ltc.svg" alt="" width="36" height="36"><div><b>Litecoin</b><span>LTC</span></div></div><img class="qr" src="assets/img/qr-donate-ltc.png" alt="Litecoin address QR code" width="180" height="180"><code>ltc1qx4y3ncgjzgl6nydfwu3wzp7lwzmf2cysacr64d</code><span class="copy" role="button" tabindex="0" aria-live="polite">Copy address</span></article><article class="coin"><div class="coin-head"><img src="assets/img/pep.svg" alt="" width="36" height="36"><div><b>Pepecoin (PEP)</b><span>PEP</span></div></div><img class="qr" src="assets/img/qr-donate-pep.png" alt="Pepecoin address QR code" width="180" height="180"><code>Pby4S9GQQhgEhJ5Sm7A6xLnTVcGuVnvfqQ</code><p class="coin-note">The Dogecoin-fork Pepecoin, not the Ethereum PEPE token.</p><span class="copy" role="button" tabindex="0" aria-live="polite">Copy address</span></article></div><p class="fine center">Double-check the address in your wallet before sending. Crypto transactions can't be reversed.</p></div></section>
+
+<section class="section get" id="download" aria-labelledby="download-title"><div class="container center">
+  <p class="eyebrow">Download</p>
+  <h2 id="download-title">Get <span class="wm-wav">Wav</span><span class="wm-wiz">Wiz</span></h2>
+  <div class="badge-row"><span class="badge "><span class="bv-new">New</span><b>v<span data-ver>0.9.2</span> Beta</b><span class="bv-sep">·</span><span class="bv-date">Released <span data-reldate>Dec 26, 2026</span></span></span></div>
+  <p class="fine download-release">Downloads are v0.9.2 Beta, released Dec 26, 2026. <a href="https://github.com/vdubbin74/WavWiz/releases/tag/v0.9.2">Release page</a> · <a href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+  <div class="guides" id="guides">
+    <h3>Install guides</h3>
+    <p class="fine">Step-by-step PDF guides for each way to install WavWiz.</p>
+    <ul class="guide-list">
+      <li><b>Windows</b><div class="build-downloads"><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/WavWiz-Setup-0.9.2.exe" title="WavWiz-Setup-0.9.2.exe"><span>Download installer</span><small>WavWiz-Setup-0.9.2.exe</small></a></div><a class="guide-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/WavWiz-Install-Windows.pdf" target="_blank" rel="noopener"><span>Install guide (PDF)</span><span class="soon">Open PDF</span></a></li>
+      <li><b>Linux AMD64</b><div class="build-downloads"><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/wavwiz-server-0.9.2-linux-x64.tar.gz" title="wavwiz-server-0.9.2-linux-x64.tar.gz"><span>Server tarball</span><small>wavwiz-<wbr>server-<wbr>0.9.2-<wbr>linux-<wbr>x64.tar.gz</small></a><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/wavwiz-server_0.9.2_amd64.deb" title="wavwiz-server_0.9.2_amd64.deb"><span>Server .deb</span><small>wavwiz-<wbr>server_0.9.2_amd64.deb</small></a><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/wavwiz-player-0.9.2-linux-x64.tar.gz" title="wavwiz-player-0.9.2-linux-x64.tar.gz"><span>Player tarball</span><small>wavwiz-<wbr>player-<wbr>0.9.2-<wbr>linux-<wbr>x64.tar.gz</small></a><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/wavwiz-player_0.9.2_amd64.deb" title="wavwiz-player_0.9.2_amd64.deb"><span>Player .deb</span><small>wavwiz-<wbr>player_0.9.2_amd64.deb</small></a></div><a class="guide-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/WavWiz-Install-Linux-amd64.pdf" target="_blank" rel="noopener"><span>Install guide (PDF)</span><span class="soon">Open PDF</span></a></li>
+      <li><b>Raspberry Pi</b><div class="build-downloads"><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/wavwiz-server-0.9.2-linux-arm64.tar.gz" title="wavwiz-server-0.9.2-linux-arm64.tar.gz"><span>Server tarball</span><small>wavwiz-<wbr>server-<wbr>0.9.2-<wbr>linux-<wbr>arm64.tar.gz</small></a><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/wavwiz-server_0.9.2_arm64.deb" title="wavwiz-server_0.9.2_arm64.deb"><span>Server .deb</span><small>wavwiz-<wbr>server_0.9.2_arm64.deb</small></a><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/wavwiz-player-0.9.2-linux-arm64.tar.gz" title="wavwiz-player-0.9.2-linux-arm64.tar.gz"><span>Player tarball</span><small>wavwiz-<wbr>player-<wbr>0.9.2-<wbr>linux-<wbr>arm64.tar.gz</small></a><a class="download-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/wavwiz-player_0.9.2_arm64.deb" title="wavwiz-player_0.9.2_arm64.deb"><span>Player .deb</span><small>wavwiz-<wbr>player_0.9.2_arm64.deb</small></a></div><a class="guide-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/WavWiz-Install-Raspberry-Pi.pdf" target="_blank" rel="noopener"><span>Install guide (PDF)</span><span class="soon">Open PDF</span></a></li>
+      <li><b>Docker</b><div class="build-downloads"><code class="docker-command">docker pull vdubbin74/wavwiz-server:0.9.2</code><a class="download-link" href="https://hub.docker.com/r/vdubbin74/wavwiz-server"><span>Docker Hub</span></a></div><a class="guide-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/WavWiz-Install-Docker.pdf" target="_blank" rel="noopener"><span>Install guide (PDF)</span><span class="soon">Open PDF</span></a></li>
+    </ul>
+  </div>
+  <div class="guides more-guides" id="more-guides">
+    <h3>More guides</h3>
+    <p class="fine">How to use WavWiz, and how to build a Raspberry Pi server or player.</p>
+    <ul class="guide-list more-guide-list">
+      <li><a class="guide-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/WavWiz-User-Guide.pdf" target="_blank" rel="noopener"><span>User guide (PDF)</span><span class="soon">Open PDF</span></a></li>
+      <li><a class="guide-link" href="https://github.com/vdubbin74/WavWiz/releases/download/v0.9.2/WavWiz-Build-Your-Own-Pi-Server-Player.pdf" target="_blank" rel="noopener"><span>Build your own Raspberry Pi server or player&nbsp;(PDF)</span><span class="soon">Open PDF</span></a></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="foot-top"><a class="brand" href="#top" aria-label="WavWiz home"><img src="assets/img/wavwiz-emblem-site.svg" alt="" width="34" height="34"><span><span class="wm-wav">Wav</span><span class="wm-wiz">Wiz</span></span></a><nav aria-label="Footer"><a href="#features">Features</a><a href="#new">What's new</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="#support">Support</a><a href="#download">Download</a></nav></div><p class="fine">AirPlay is a trademark of Apple Inc. Spotify is a trademark of Spotify AB. Google Cast is a trademark of Google LLC. WiiM is a trademark of its owner. WavWiz is not affiliated with Apple, Spotify, Google or WiiM. Music and cover art in the screenshots were generated for this website.</p><p class="fine">© 2026 vdubbin74.</p></div></footer><script src="assets/site.js?v=092" defer></script></body></html>
