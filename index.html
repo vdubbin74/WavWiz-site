@@ -100,10 +100,10 @@
   </figure>
   <div class="cards cards-3 keep">
     <article class="card"><h3>Keep your speakers</h3><p>WavWiz is software for the gear you already own. There is no new ecosystem to switch to.</p></article>
-    <article class="card"><h3>Mix brands in one system</h3><p>A PC, a phone, and AirPlay, Cast or DLNA speakers and streamer boxes, such as WiiM, can all be devices in the same setup.</p></article>
+    <article class="card"><h3>Mix brands in one system</h3><p>A PC, a phone, and AirPlay, Cast or DLNA speakers and streamer boxes, such as WiiM, can all be devices in the same setup. AirPlay 2 speakers, including Sonos, play in step with everything else.</p></article>
     <article class="card"><h3>Add a device</h3><p>Use Add a device to find AirPlay, Cast and DLNA speakers on your network, or pair a PC, phone or browser.</p></article>
   </div>
-  <p class="fine center">Brand names are examples, not promises. Some device types are still in testing.</p>
+  <p class="fine center">Brand names are examples, not promises. AirPlay 2 speakers, including Sonos, are fully supported. Google Cast is still in testing.</p>
 </div></section>
 
 <section class="section" id="how" aria-labelledby="how-title"><div class="container">
@@ -169,6 +169,21 @@
     <article class="card"><h3>Connection &amp; sync health</h3><p>Shows the link, sync error, buffer, underruns, drops, reconnects and hard resyncs for the device.</p></article>
   </div>
 </div></section>
+
+<section class="section alt" id="sync" aria-labelledby="sync-title"><div class="container">
+  <header class="section-head center">
+    <p class="eyebrow">In sync</p>
+    <h2 id="sync-title">Different devices, <span class="accent-o">playing together</span>.</h2>
+    <p class="section-lead center-lead">WavWiz Players, phones and browsers, AirPlay, Google Cast and DLNA devices can all play the same music in the same queue. WavWiz keeps them on one shared timeline, then uses each device's own delay to line up the sound.</p>
+  </header>
+  <div class="cards cards-4 sync-cards">
+    <article class="card"><h3>One shared clock</h3><p>The server gives every small piece of audio a play time on its own clock and sends it ahead of time. Each WavWiz Player checks its clock against the server's, and phones and browsers do the same, so every device knows exactly when its audio should be heard.</p></article>
+    <article class="card"><h3>A delay for each device</h3><p>Devices take different amounts of time to turn audio into sound. Each device has its own Delay / sync offset, and one device in a zone is the reference that the others are lined up to.</p></article>
+    <article class="card"><h3>Calibration</h3><p>Calibrate measures delays with your phone, This PC's mic, or By ear. Thorough mode runs three tests per device plus a drift check. A device's Output &amp; sync page also has Delay / sync offset, Check with phone and Line up by ear.</p></article>
+    <article class="card"><h3>Drift correction</h3><p>Device clocks slowly drift apart. WavWiz Players keep checking the server clock and gently adjust their playback speed to stay in time, and only jump back in line if they fall well out of sync. Browsers make small speed adjustments of their own.</p></article>
+  </div>
+  <p class="fine center" style="margin-top:28px">Good to know: Cast and DLNA devices line up only roughly until their delay is set. A phone or browser used as a device stops playing audio when an iPhone locks or you switch apps. Sync also depends on your network, so wired or strong Wi-Fi connections work best.</p>
+</section>
 
 <section class="section alt" id="nowplaying" aria-labelledby="np-title"><div class="container">
   <header class="section-head center">
